@@ -1,0 +1,25 @@
+# Scan outputs & workspaces
+results/
+scans/
+
+# Secrets / API keys
+.env
+.env.*
+!.env.example
+presets/api-keys.yml
+presets/.env-secrets.yml
+
+# Python / virtualenv / caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest_debug.log
+
+# Local tool caches
+.nuclei-cache/
+.nuclei-config/
+nuclei/
+
+# OS files
+.DS_Store

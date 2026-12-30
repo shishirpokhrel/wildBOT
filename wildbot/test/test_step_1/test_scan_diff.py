@@ -168,10 +168,19 @@ def test_load_missing_file_raises(tmp_path):
 def test_launcher_auto_saves_to_results_dir_and_writes_summary(tmp_path):
     import wildbot_cli
 
-    cmd, out_dir = wildbot_cli.build_command("subs", ["example.com"], scan_name="unit_test_run")
+    cmd, out_dir = wildbot_cli.build_command(
+        "emails",
+        ["example.com"],
+        extra_args=["-c", "web.http_rate_limit=10", "-om", "diff"],
+        scan_name="unit_test_run",
+    )
     assert out_dir == wildbot_cli.RESULTS_DIR / "unit_test_run"
     assert "-o" in cmd
     assert str(wildbot_cli.RESULTS_DIR) in cmd
+    assert cmd.count("-c") == 1
+    assert cmd.count("-om") == 1
+    assert "web.http_rate_limit=10" in cmd
+    assert "diff" in cmd
 
     scan_dir = tmp_path / "example.com_subs_20261230"
     _write_ndjson(
@@ -209,3 +218,37 @@ def test_print_scan_results_summary_prints_emails_and_domains(tmp_path, capsys):
     assert "Discovered Domains / Subdomains (2)" in out
     assert "api.example.com" in out
     assert "www.example.com" in out
+
+
+def test_all_launcher_profiles_and_flags_validate_and_bake(monkeypatch):
+    import sys
+    import wildbot_cli
+    from wildbot.scanner.preset import Preset
+
+    all_flags = [
+        "--diff",
+        "--html",
+        "--sarif",
+        "--stix",
+        "--cef",
+        "--correlate",
+        "--rate-limit",
+        "10",
+        "--exclude",
+        "bad.example.com",
+        "--workspace",
+        "acme",
+    ]
+    dry_run, translated, ws, remaining = wildbot_cli._parse_launcher_flags(all_flags)
+    assert dry_run is False
+    assert ws == "acme"
+    assert remaining == []
+
+    for profile in wildbot_cli.PROFILES:
+        cmd, _ = wildbot_cli.build_command(profile, ["example.com"], extra_args=translated, scan_name=f"v_{profile}")
+        monkeypatch.setattr(sys, "argv", ["wildbot", *cmd[1:]])
+        preset = Preset(_log=False, name=f"v_{profile}")
+        preset.parse_args()
+        preset.validate()
+        preset.bake()
+        assert {"diff", "html_report", "sarif", "stix", "cef", "correlate"}.issubset(set(preset.output_modules))

@@ -22,3 +22,9 @@ config:
     #   api_secret: ""
     # hunterio:
     #   api_key: ""
+    # hibp:
+    #   api_key: ""
+    # ai_summary:
+    #   provider: "gemini"   # gemini, openai, anthropic, or ollama
+    #   api_key: ""          # or export GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY
+    #   model: ""            # optional override

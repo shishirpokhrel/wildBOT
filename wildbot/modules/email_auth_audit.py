@@ -2,6 +2,7 @@ import re
 
 from wildbot.core.config.models import BaseModuleConfig, Field
 from wildbot.core.helpers.dns.helpers import record_to_text, service_record
+from wildbot.core.helpers.regexes import email_regex
 from wildbot.modules.base import BaseModule
 
 _DMARC_POLICY_RE = re.compile(r"\bp\s*=\s*([a-zA-Z]+)", re.I)
@@ -9,7 +10,7 @@ _DMARC_POLICY_RE = re.compile(r"\bp\s*=\s*([a-zA-Z]+)", re.I)
 
 class email_auth_audit(BaseModule):
     watched_events = ["DNS_NAME"]
-    produced_events = ["FINDING"]
+    produced_events = ["FINDING", "EMAIL_ADDRESS"]
     flags = ["passive", "safe", "email-enum"]
     meta = {
         "description": "Audit domains for missing or weak SPF and DMARC email authentication policies",
@@ -103,6 +104,14 @@ class email_auth_audit(BaseModule):
                 )
             else:
                 for dmarc in dmarc_records:
+                    for match in email_regex.finditer(dmarc):
+                        await self.emit_event(
+                            match.group(0).strip().lower(),
+                            "EMAIL_ADDRESS",
+                            parent=event,
+                            tags=["dmarc-record"],
+                            context=f"{{module}} extracted reporting email from DMARC record on {dmarc_host}",
+                        )
                     match = _DMARC_POLICY_RE.search(dmarc)
                     policy = match.group(1).lower() if match else ""
                     if policy == "none":

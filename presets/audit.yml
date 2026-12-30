@@ -5,6 +5,9 @@ include:
   - tech-detect
   - baddns
 
+exclude_modules:
+  - fingerprintx
+
 modules:
   - http_security_audit
   - email_auth_audit

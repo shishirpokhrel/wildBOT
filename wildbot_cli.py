@@ -49,11 +49,13 @@ def _colorize_diff_text(rendered: str) -> str:
 
 ROOT_DIR = Path(__file__).resolve().parent
 WILDBOT_BIN = ROOT_DIR / ".venv" / "bin" / "wildbot"
+ENV_FILE = ROOT_DIR / ".env"
 PRESETS_DIR = ROOT_DIR / "presets"
 RESULTS_DIR = ROOT_DIR / "results"
 WORKSPACES_DIR = RESULTS_DIR / "workspaces"
 SCANS_DIR = ROOT_DIR / "scans"  # legacy location, still readable by results/diff
 API_KEYS_PRESET = PRESETS_DIR / "api-keys.yml"
+ENV_SECRETS_PRESET = PRESETS_DIR / ".env-secrets.yml"
 
 PROFILES: dict[str, dict[str, object]] = {
     "passive": {
@@ -97,16 +99,17 @@ PROFILES: dict[str, dict[str, object]] = {
     "web": {
         "number": "4",
         "label": "Web & Tech Recon (HTTP probing, tech detection, spider)",
-        "args": ["-p", "web", "tech-detect", "spider", "-om", "txt", "json"],
+        "args": ["-p", "web", "tech-detect", "spider", "-em", "fingerprintx", "-om", "txt", "json"],
     },
     "emails": {
         "number": "5",
-        "label": "Email Finder (emails only, fast passive — no subdomain/cloud scan)",
+        "label": "Email Finder (emails only: contact/blog/career pages, search dorking, DNS, passive APIs)",
         "args": [
             "-p",
             "email-enum",
-            "-rf",
-            "passive",
+            "-m",
+            "email_harvester",
+            "securitytxt",
             "-c",
             "dns.minimal=true",
             "-om",
@@ -118,7 +121,18 @@ PROFILES: dict[str, dict[str, object]] = {
     "cloud": {
         "number": "6",
         "label": "Cloud Asset Finder (cloud storage buckets & tenants)",
-        "args": ["-p", "cloud-enum", "-om", "txt", "json"],
+        "args": [
+            "-p",
+            "cloud-enum",
+            "-em",
+            "dnsbrute",
+            "dnsbrute_mutations",
+            "-c",
+            "dns.minimal=true",
+            "-om",
+            "txt",
+            "json",
+        ],
     },
     "audit": {
         "number": "7",
@@ -144,6 +158,40 @@ def ensure_wildbot() -> list[str]:
     return ["uv", "run", "--project", str(ROOT_DIR), "wildbot"]
 
 
+_MERGEABLE_FLAGS = {"-c", "-om", "-m", "-em", "-p", "-b", "-f", "-rf", "-ef"}
+
+
+def _merge_flag_groups(args: list[str]) -> list[str]:
+    """Merge repeated multi-value WildBot flags (e.g., multiple -c or -om) into one flag each."""
+    merged_values: dict[str, list[str]] = {}
+    order: list[str] = []
+    passthrough: list[str] = []
+
+    idx = 0
+    while idx < len(args):
+        tok = args[idx]
+        if tok in _MERGEABLE_FLAGS:
+            if tok not in merged_values:
+                merged_values[tok] = []
+                order.append(tok)
+            idx += 1
+            while idx < len(args) and not args[idx].startswith("-"):
+                if args[idx] not in merged_values[tok]:
+                    merged_values[tok].append(args[idx])
+                idx += 1
+        else:
+            passthrough.append(tok)
+            idx += 1
+
+    result: list[str] = []
+    for flag in order:
+        if merged_values[flag]:
+            result.append(flag)
+            result.extend(merged_values[flag])
+    result.extend(passthrough)
+    return result
+
+
 def build_command(
     profile_key: str,
     targets: list[str],
@@ -157,22 +205,28 @@ def build_command(
     target_slug = sanitize_name(targets[0]) if targets else "target"
     name = scan_name or f"{target_slug}_{profile_key}_{timestamp}"
 
+    raw_flags: list[str] = [
+        *list(profile["args"]),  # type: ignore[arg-type]
+    ]
+    env_preset = _init_env()
+    if env_preset is not None and env_preset.exists():
+        raw_flags.extend(["-p", str(env_preset)])
+    if API_KEYS_PRESET.exists():
+        raw_flags.extend(["-p", str(API_KEYS_PRESET)])
+    if extra_args:
+        raw_flags.extend(extra_args)
+
     cmd = ensure_wildbot() + [
         "-t",
         *targets,
-        *list(profile["args"]),  # type: ignore[arg-type]
+        *_merge_flag_groups(raw_flags),
         "-o",
         str(RESULTS_DIR),
         "-n",
         name,
         "-y",
+        "--force",
     ]
-
-    if API_KEYS_PRESET.exists():
-        cmd.extend(["-p", str(API_KEYS_PRESET)])
-
-    if extra_args:
-        cmd.extend(extra_args)
 
     return cmd, RESULTS_DIR / name
 
@@ -231,6 +285,25 @@ def _load_workspace():
 
 def _load_web_ui():
     return _load_helper("wildbot_web_ui_helper", "web_ui.py")
+
+
+def _load_llm_client():
+    return _load_helper("wildbot_llm_client_helper", "llm_client.py")
+
+
+def _load_ai_analyzer():
+    return _load_helper("wildbot_ai_analyzer_helper", "ai_analyzer.py")
+
+
+def _load_env_loader():
+    return _load_helper("wildbot_env_loader_helper", "env_loader.py")
+
+
+def _init_env() -> Path | None:
+    """Load .env into os.environ and sync any OSINT/SOC keys into a private 0600 preset."""
+    env_mod = _load_env_loader()
+    env_mod.load_dotenv(ENV_FILE)
+    return env_mod.sync_env_to_secrets_preset(ENV_FILE, ENV_SECRETS_PRESET)
 
 
 def _resolve_scan_ref(ref: str) -> Path:
@@ -567,19 +640,168 @@ def run_ui(args: list[str]) -> int:
     return 0
 
 
+def run_ai(args: list[str]) -> int:
+    provider = model = base_url = ""
+    positional: list[str] = []
+    idx = 0
+    while idx < len(args):
+        tok = args[idx]
+        if tok == "--provider" and idx + 1 < len(args):
+            idx += 1
+            provider = args[idx]
+        elif tok == "--model" and idx + 1 < len(args):
+            idx += 1
+            model = args[idx]
+        elif tok == "--base-url" and idx + 1 < len(args):
+            idx += 1
+            base_url = args[idx]
+        elif tok in {"-h", "--help"}:
+            print(
+                """Usage:
+  wildbot ai [scan_dir] [--provider gemini|openai|anthropic|ollama] [--model <model>]
+
+Set GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, or OLLAMA_URL in your environment.
+"""
+            )
+            return 0
+        else:
+            positional.append(tok)
+        idx += 1
+
+    llm_mod = _load_llm_client()
+    ai_mod = _load_ai_analyzer()
+
+    cfg = llm_mod.resolve_llm_config(provider=provider, model=model, base_url=base_url)
+    if cfg is None:
+        print(
+            _c(
+                "Error: No LLM API key found. Export GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, or OLLAMA_URL.",
+                "1;38;5;196",
+            )
+        )
+        return 1
+
+    if positional:
+        scan_dir = _resolve_scan_ref(positional[0])
+    else:
+        runs = _saved_scan_runs()
+        if not runs:
+            print("No saved scans with output.json found.")
+            return 1
+        scan_dir = runs[0]
+
+    try:
+        digest = ai_mod.load_scan_digest_from_dir(scan_dir)
+    except FileNotFoundError as exc:
+        print(_c(f"Error: {exc}", "1;38;5;196"))
+        return 1
+
+    print(_c(f"Analyzing {scan_dir.name} with {cfg.provider} ({cfg.model})...", "1;38;5;51"))
+    sys_prompt, usr_prompt = ai_mod.build_report_prompts(digest)
+    try:
+        report_md = llm_mod.generate_text(cfg, sys_prompt, usr_prompt)
+    except Exception as exc:
+        print(_c(f"LLM request failed: {exc}", "1;38;5;196"))
+        return 1
+
+    if scan_dir.is_dir():
+        out_path = scan_dir / "ai_report.md"
+        out_path.write_text(
+            f"# WildBot AI Security Assessment: `{scan_dir.name}`\n\n"
+            f"- **Provider:** `{cfg.provider}` (`{cfg.model}`)\n\n" + report_md.strip() + "\n",
+            encoding="utf-8",
+        )
+        print(_c(f"Saved AI report to: {out_path}\n", "1;38;5;82"))
+    print(report_md)
+    return 0
+
+
+def run_ask(args: list[str]) -> int:
+    provider = model = base_url = ""
+    positional: list[str] = []
+    idx = 0
+    while idx < len(args):
+        tok = args[idx]
+        if tok == "--provider" and idx + 1 < len(args):
+            idx += 1
+            provider = args[idx]
+        elif tok == "--model" and idx + 1 < len(args):
+            idx += 1
+            model = args[idx]
+        elif tok == "--base-url" and idx + 1 < len(args):
+            idx += 1
+            base_url = args[idx]
+        elif tok in {"-h", "--help"}:
+            print(
+                """Usage:
+  wildbot ask "<question>"
+  wildbot ask <scan_dir> "<question>" [--provider gemini|openai|anthropic|ollama]
+"""
+            )
+            return 0
+        else:
+            positional.append(tok)
+        idx += 1
+
+    if not positional:
+        print('Usage: wildbot ask [scan_dir] "<question>"')
+        return 1
+
+    llm_mod = _load_llm_client()
+    ai_mod = _load_ai_analyzer()
+    cfg = llm_mod.resolve_llm_config(provider=provider, model=model, base_url=base_url)
+    if cfg is None:
+        print(
+            _c(
+                "Error: No LLM API key found. Export GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, or OLLAMA_URL.",
+                "1;38;5;196",
+            )
+        )
+        return 1
+
+    if len(positional) >= 2 and _resolve_scan_ref(positional[0]).exists():
+        scan_dir = _resolve_scan_ref(positional[0])
+        question = " ".join(positional[1:])
+    else:
+        runs = _saved_scan_runs()
+        if not runs:
+            print("No saved scans with output.json found.")
+            return 1
+        scan_dir = runs[0]
+        question = " ".join(positional)
+
+    try:
+        digest = ai_mod.load_scan_digest_from_dir(scan_dir)
+    except FileNotFoundError as exc:
+        print(_c(f"Error: {exc}", "1;38;5;196"))
+        return 1
+
+    sys_prompt, usr_prompt = ai_mod.build_qa_prompts(digest, question)
+    try:
+        answer = llm_mod.generate_text(cfg, sys_prompt, usr_prompt)
+    except Exception as exc:
+        print(_c(f"LLM request failed: {exc}", "1;38;5;196"))
+        return 1
+
+    print(answer)
+    return 0
+
+
 def print_help() -> None:
     print(
         """WildBot Easy Launcher
 
 Usage:
-  ./run-wildbot                                 Start interactive menu
-  ./run-wildbot <profile> <target...> [flags]   Run a preset scan immediately
-  ./run-wildbot results                         List saved scan outputs
-  ./run-wildbot diff [baseline] [current]       Compare two scans for attack surface changes
-  ./run-wildbot workspace <action> [...]        Manage persistent SQLite asset workspaces
-  ./run-wildbot ui [--port 8080]                Launch local offline browser dashboard
-  ./run-wildbot raw <wildbot-args...>           Pass arguments directly to WildBot
-  ./run-wildbot --help                          Show this help message
+  wildbot                                 Start interactive menu
+  wildbot <profile> <target...> [flags]   Run a preset scan immediately
+  wildbot results                         List saved scan outputs
+  wildbot diff [baseline] [current]       Compare two scans for attack surface changes
+  wildbot workspace <action> [...]        Manage persistent SQLite asset workspaces
+  wildbot ai [scan_dir]                   Generate AI executive & remediation report (ai_report.md)
+  wildbot ask [scan_dir] "<question>"     Ask natural-language questions about a scan
+  wildbot ui [--port 8080]                Launch local offline browser dashboard
+  wildbot raw <wildbot-args...>           Pass arguments directly to WildBot
+  wildbot --help                          Show this help message
 
 Profiles:
   passive    Quick passive recon (safe, no direct traffic to target)
@@ -599,19 +821,86 @@ Launcher Flags:
   --stix                Enable STIX 2.1 threat intel bundle (output.stix.json)
   --cef                 Enable ArcSight CEF SIEM output (output.cef)
   --correlate           Run YAML correlation engine (correlations.json & correlations.md)
+  --ai                  Generate AI executive & remediation report (ai_report.md)
   --workspace <name>    Auto-ingest scan results into persistent workspace <name>
   --exclude <target>    Add out-of-scope target/file to blacklist (RoE guardrail)
   --rate-limit <N>      Cap HTTP requests per second (RoE guardrail)
 
 Examples:
-  ./run-wildbot subs-fast example.com --diff --workspace acme
-  ./run-wildbot audit https://example.com --rate-limit 10 --exclude exclude.txt
-  ./run-wildbot workspace query acme --type FINDING
-  ./run-wildbot ui --port 8080
-  ./run-wildbot diff
-  ./run-wildbot results
+  wildbot subs-fast example.com --diff --workspace acme
+  wildbot audit https://example.com --rate-limit 10 --exclude exclude.txt
+  wildbot workspace query acme --type FINDING
+  wildbot ui --port 8080
+  wildbot diff
+  wildbot results
 """
     )
+
+
+def _parse_launcher_flags(
+    tokens: list[str],
+) -> tuple[bool, list[str], str | None, list[str]]:
+    """
+    Parse WildBot launcher convenience flags (--diff, --html, --sarif, --stix, --cef,
+    --correlate, --workspace, --exclude, --rate-limit, --dry-run) and return:
+        (dry_run, translated_wildbot_args, workspace_name, remaining_tokens)
+    """
+    dry_run = False
+    extra_output_modules: list[str] = []
+    roe_args: list[str] = []
+    workspace_name: str | None = None
+    remaining: list[str] = []
+
+    idx = 0
+    while idx < len(tokens):
+        token = tokens[idx]
+        if token == "--dry-run":
+            dry_run = True
+        elif token == "--diff":
+            extra_output_modules.append("diff")
+        elif token == "--html":
+            extra_output_modules.append("html_report")
+        elif token == "--sarif":
+            extra_output_modules.append("sarif")
+        elif token == "--stix":
+            extra_output_modules.append("stix")
+        elif token == "--cef":
+            extra_output_modules.append("cef")
+        elif token == "--correlate":
+            extra_output_modules.append("correlate")
+        elif token == "--ai":
+            extra_output_modules.append("ai_summary")
+        elif token == "--workspace":
+            if idx + 1 >= len(tokens):
+                raise ValueError("--workspace requires a workspace name")
+            idx += 1
+            workspace_name = tokens[idx]
+        elif token == "--exclude":
+            if idx + 1 >= len(tokens):
+                raise ValueError("--exclude requires a target or file path")
+            idx += 1
+            roe_args.extend(["-b", tokens[idx]])
+        elif token == "--rate-limit":
+            if idx + 1 >= len(tokens):
+                raise ValueError("--rate-limit requires a numeric requests-per-second value")
+            idx += 1
+            try:
+                rate = float(tokens[idx])
+                if rate <= 0:
+                    raise ValueError
+            except ValueError as exc:
+                raise ValueError(f"--rate-limit must be a positive number, got {tokens[idx]!r}") from exc
+            roe_args.extend(["-c", f"web.http_rate_limit={tokens[idx]}"])
+        else:
+            remaining.append(token)
+        idx += 1
+
+    translated: list[str] = []
+    if extra_output_modules:
+        translated.extend(["-om", *extra_output_modules])
+    if roe_args:
+        translated.extend(roe_args)
+    return dry_run, translated, workspace_name, remaining
 
 
 def interactive_mode() -> int:
@@ -644,74 +933,151 @@ def interactive_mode() -> int:
         return 1
     targets = raw_targets.split()
 
-    extra = input("Extra WildBot flags (optional, press Enter to skip): ").strip()
-    extra_args = extra.split() if extra else []
+    extra = input("Extra flags (e.g. --diff --sarif --rate-limit 10, Enter to skip): ").strip()
+    raw_extra = shlex.split(extra) if extra else []
+    try:
+        dry_run, translated, workspace_name, remaining = _parse_launcher_flags(raw_extra)
+    except ValueError as exc:
+        print(_c(f"Error: {exc}", "1;38;5;196"))
+        return 1
+    extra_args = [*translated, *remaining]
 
     cmd, out_dir = build_command(profile_key, targets, extra_args=extra_args)
     print(f"\nCommand:\n  {shlex.join(cmd)}")
     print(f"Output folder:\n  {out_dir}\n")
+    if workspace_name:
+        print(f"Workspace:\n  {workspace_name}\n")
+    if dry_run:
+        print("(Dry run — command was not executed.)")
+        return 0
 
     confirm = input("Start scan? [Y/n]: ").strip().lower()
     if confirm in {"n", "no"}:
         print("Cancelled.")
         return 0
 
-    return run_subprocess(cmd, out_dir)
+    return run_subprocess(cmd, out_dir, workspace_name=workspace_name, profile_key=profile_key)
 
 
-def _collect_emails_and_domains(out_dir: Path) -> tuple[list[str], list[str]]:
-    emails: set[str] = set()
-    domains: set[str] = set()
+_PROFILE_SUMMARY_SECTIONS: dict[str, tuple[str, ...]] = {
+    "emails": ("EMAIL_ADDRESS",),
+    "subs": ("DNS_NAME",),
+    "subs-fast": ("DNS_NAME",),
+    "web": ("URL", "TECHNOLOGY", "WAF", "FINDING", "VULNERABILITY"),
+    "cloud": ("STORAGE_BUCKET", "AZURE_TENANT", "FINDING", "VULNERABILITY"),
+    "audit": ("VULNERABILITY", "FINDING", "TECHNOLOGY", "WAF", "URL"),
+    "passive": ("DNS_NAME", "EMAIL_ADDRESS", "TECHNOLOGY", "FINDING"),
+    "full": (
+        "VULNERABILITY",
+        "FINDING",
+        "STORAGE_BUCKET",
+        "OPEN_TCP_PORT",
+        "TECHNOLOGY",
+        "URL",
+        "EMAIL_ADDRESS",
+        "DNS_NAME",
+    ),
+}
+
+_SECTION_META: dict[str, tuple[str, str, str]] = {
+    "VULNERABILITY": ("Vulnerabilities", "1;38;5;196", "1;38;5;196"),
+    "FINDING": ("Security Findings", "1;38;5;214", "1;38;5;214"),
+    "STORAGE_BUCKET": ("Cloud Storage Buckets", "1;38;5;208", "1;38;5;208"),
+    "AZURE_TENANT": ("Cloud Tenants", "1;38;5;39", "1;38;5;39"),
+    "TECHNOLOGY": ("Detected Technologies", "1;38;5;141", "1;38;5;141"),
+    "WAF": ("Detected WAFs", "1;38;5;214", "1;38;5;214"),
+    "OPEN_TCP_PORT": ("Open Ports", "1;38;5;220", "1;38;5;220"),
+    "URL": ("Discovered URLs", "1;38;5;82", "1;38;5;82"),
+    "EMAIL_ADDRESS": ("Discovered Emails", "1;38;5;207", "1;38;5;207"),
+    "DNS_NAME": ("Discovered Domains / Subdomains", "1;38;5;51", "1;38;5;82"),
+}
+
+
+def _collect_scan_items_by_type(out_dir: Path) -> dict[str, list[str]]:
+    buckets: dict[str, set[str]] = {}
 
     emails_file = out_dir / "emails.txt"
     if emails_file.is_file():
         for line in emails_file.read_text(encoding="utf-8", errors="ignore").splitlines():
-            val = line.strip()
-            if val:
-                emails.add(val.lower())
+            if line.strip():
+                buckets.setdefault("EMAIL_ADDRESS", set()).add(line.strip().lower())
 
     subs_file = out_dir / "subdomains.txt"
     if subs_file.is_file():
         for line in subs_file.read_text(encoding="utf-8", errors="ignore").splitlines():
-            val = line.strip()
-            if val:
-                domains.add(val.lower())
+            if line.strip():
+                buckets.setdefault("DNS_NAME", set()).add(line.strip().lower())
 
     json_file = out_dir / "output.json"
     if json_file.is_file():
         scan_diff_mod = _load_scan_diff()
-        records = scan_diff_mod.load_events_from_ndjson(json_file, event_types=["EMAIL_ADDRESS", "DNS_NAME"])
+        records = scan_diff_mod.load_events_from_ndjson(json_file)
         for rec in records.values():
-            if rec.event_type == "EMAIL_ADDRESS" and rec.display:
-                emails.add(rec.display.lower())
-            elif rec.event_type == "DNS_NAME" and rec.display:
-                domains.add(rec.display.lower())
+            if not rec.display:
+                continue
+            val = rec.display.lower() if rec.event_type in ("EMAIL_ADDRESS", "DNS_NAME") else rec.display
+            buckets.setdefault(rec.event_type, set()).add(val)
 
-    return sorted(emails), sorted(domains)
+    return {k: sorted(v) for k, v in buckets.items()}
 
 
-def print_scan_results_summary(out_dir: Path, max_items: int = 200) -> None:
-    """Print discovered emails and domains/subdomains to the CLI after a scan finishes."""
+def print_scan_results_summary(
+    out_dir: Path,
+    profile_key: str | None = None,
+    max_items: int = 200,
+) -> None:
+    """Print profile-relevant discovered results to the CLI after a scan finishes."""
     if not out_dir.is_dir():
         return
-    emails, domains = _collect_emails_and_domains(out_dir)
+    by_type = _collect_scan_items_by_type(out_dir)
+    sections = _PROFILE_SUMMARY_SECTIONS.get(
+        profile_key or "",
+        ("VULNERABILITY", "FINDING", "STORAGE_BUCKET", "TECHNOLOGY", "URL", "EMAIL_ADDRESS", "DNS_NAME"),
+    )
 
-    if emails:
-        print(_c(f"\n=== Discovered Emails ({len(emails)}) ===", "1;38;5;207"))
-        for item in emails[:max_items]:
-            print(f"  {_c('•', '1;38;5;207')} {_c(item, '97')}")
-        if len(emails) > max_items:
-            print(_c(f"  ... and {len(emails) - max_items} more (see {out_dir / 'emails.txt'})", "38;5;245"))
+    printed_any = False
+    for ev_type in sections:
+        items = by_type.get(ev_type) or []
+        if not items:
+            continue
+        printed_any = True
+        title, hdr_color, bullet_color = _SECTION_META.get(ev_type, (ev_type, "1;38;5;51", "1;38;5;82"))
+        print(_c(f"\n=== {title} ({len(items)}) ===", hdr_color))
+        for item in items[:max_items]:
+            print(f"  {_c('•', bullet_color)} {_c(item, '97')}")
+        if len(items) > max_items:
+            print(_c(f"  ... and {len(items) - max_items} more (see {out_dir})", "38;5;245"))
 
-    if domains:
-        print(_c(f"\n=== Discovered Domains / Subdomains ({len(domains)}) ===", "1;38;5;51"))
-        for item in domains[:max_items]:
-            print(f"  {_c('•', '1;38;5;82')} {_c(item, '97')}")
-        if len(domains) > max_items:
-            print(_c(f"  ... and {len(domains) - max_items} more (see {out_dir / 'subdomains.txt'})", "38;5;245"))
+    # Print correlated security alerts if correlate output ran
+    corr_file = out_dir / "correlations.json"
+    if corr_file.is_file():
+        try:
+            import json as _json
+
+            corr_data = _json.loads(corr_file.read_text(encoding="utf-8"))
+            corrs = corr_data.get("correlations") or []
+            if corrs:
+                printed_any = True
+                print(_c(f"\n=== Correlated Risk Alerts ({len(corrs)}) ===", "1;38;5;196"))
+                for c in corrs[:25]:
+                    sev = c.get("severity", "HIGH")
+                    title = c.get("title", "")
+                    scope = c.get("scope_key", "")
+                    print(f"  {_c('!', '1;38;5;196')} {_c(f'[{sev}] {title}', '1;97')} — {scope}")
+        except Exception:
+            pass
+
+    if not printed_any and profile_key:
+        label = ", ".join(sections)
+        print(_c(f"\nNo {label} items discovered in this {profile_key} scan.", "38;5;245"))
 
 
-def run_subprocess(cmd: list[str], out_dir: Path | None = None, workspace_name: str | None = None) -> int:
+def run_subprocess(
+    cmd: list[str],
+    out_dir: Path | None = None,
+    workspace_name: str | None = None,
+    profile_key: str | None = None,
+) -> int:
     returncode = 130
     try:
         completed = subprocess.run(cmd, cwd=str(ROOT_DIR))
@@ -721,7 +1087,7 @@ def run_subprocess(cmd: list[str], out_dir: Path | None = None, workspace_name: 
     finally:
         if out_dir is not None and out_dir.exists():
             summary_path = save_scan_summary(out_dir)
-            print_scan_results_summary(out_dir)
+            print_scan_results_summary(out_dir, profile_key=profile_key)
             print(_c(f"\nScan results auto-saved to: {out_dir}", "1;38;5;82"))
             if summary_path is not None:
                 print(_c(f"Summary report saved to:   {summary_path}", "38;5;51"))
@@ -737,6 +1103,7 @@ def run_subprocess(cmd: list[str], out_dir: Path | None = None, workspace_name: 
 
 
 def main(argv: list[str]) -> int:
+    _init_env()
     if not argv:
         return interactive_mode()
 
@@ -753,6 +1120,12 @@ def main(argv: list[str]) -> int:
 
     if cmd_name == "workspace":
         return run_workspace(argv[1:])
+
+    if cmd_name == "ai":
+        return run_ai(argv[1:])
+
+    if cmd_name == "ask":
+        return run_ask(argv[1:])
 
     if cmd_name == "ui":
         return run_ui(argv[1:])
@@ -773,42 +1146,11 @@ def main(argv: list[str]) -> int:
         return run_subprocess(cmd, out_dir=out_dir)
 
     if cmd_name in PROFILES:
-        rest = argv[1:]
-        dry_run = False
-        extra_output_modules: list[str] = []
-        roe_args: list[str] = []
-        workspace_name: str | None = None
-        cleaned_rest: list[str] = []
-
-        idx = 0
-        while idx < len(rest):
-            token = rest[idx]
-            if token == "--dry-run":
-                dry_run = True
-            elif token == "--diff":
-                extra_output_modules.append("diff")
-            elif token == "--html":
-                extra_output_modules.append("html_report")
-            elif token == "--sarif":
-                extra_output_modules.append("sarif")
-            elif token == "--stix":
-                extra_output_modules.append("stix")
-            elif token == "--cef":
-                extra_output_modules.append("cef")
-            elif token == "--correlate":
-                extra_output_modules.append("correlate")
-            elif token == "--workspace" and idx + 1 < len(rest):
-                idx += 1
-                workspace_name = rest[idx]
-            elif token == "--exclude" and idx + 1 < len(rest):
-                idx += 1
-                roe_args.extend(["-b", rest[idx]])
-            elif token == "--rate-limit" and idx + 1 < len(rest):
-                idx += 1
-                roe_args.extend(["-c", f"web.http_rate_limit={rest[idx]}"])
-            else:
-                cleaned_rest.append(token)
-            idx += 1
+        try:
+            dry_run, translated, workspace_name, cleaned_rest = _parse_launcher_flags(argv[1:])
+        except ValueError as exc:
+            print(_c(f"Error: {exc}", "1;38;5;196"))
+            return 1
 
         targets: list[str] = []
         extra_args: list[str] = []
@@ -822,12 +1164,8 @@ def main(argv: list[str]) -> int:
             print(f"Error: please provide at least one target.\nExample: ./run-wildbot {cmd_name} example.com")
             return 1
 
-        if extra_output_modules:
-            extra_args = ["-om", *extra_output_modules, *extra_args]
-        if roe_args:
-            extra_args = [*roe_args, *extra_args]
-
-        cmd, out_dir = build_command(cmd_name, targets, extra_args=extra_args)
+        all_extra = [*translated, *extra_args]
+        cmd, out_dir = build_command(cmd_name, targets, extra_args=all_extra)
         print(f"Command: {shlex.join(cmd)}")
         print(f"Output:  {out_dir}")
         if workspace_name:
@@ -835,7 +1173,7 @@ def main(argv: list[str]) -> int:
         if dry_run:
             print("(Dry run — command was not executed.)")
             return 0
-        return run_subprocess(cmd, out_dir, workspace_name=workspace_name)
+        return run_subprocess(cmd, out_dir, workspace_name=workspace_name, profile_key=cmd_name)
 
     print(f"Unknown command: {argv[0]}\nRun `./run-wildbot --help` for usage.")
     return 1
