@@ -8,11 +8,43 @@ from __future__ import annotations
 
 import datetime as dt
 import importlib.util
+import os
 import re
 import shlex
 import subprocess
 import sys
 from pathlib import Path
+
+
+def _use_color() -> bool:
+    return sys.stdout.isatty() and not os.environ.get("NO_COLOR", "")
+
+
+def _c(text: str, code: str) -> str:
+    if not _use_color():
+        return text
+    return f"\033[{code}m{text}\033[0m"
+
+
+def _colorize_diff_text(rendered: str) -> str:
+    if not _use_color():
+        return rendered
+    colored_lines: list[str] = []
+    for line in rendered.splitlines():
+        if line.startswith("  + "):
+            colored_lines.append(_c(line, "1;38;5;82"))  # green
+        elif line.startswith("  - "):
+            colored_lines.append(_c(line, "1;38;5;196"))  # red
+        elif line.startswith("  ~ "):
+            colored_lines.append(_c(line, "1;38;5;214"))  # amber
+        elif line.startswith(("Baseline:", "Current:", "Totals:")):
+            colored_lines.append(_c(line, "1;38;5;51"))  # cyan
+        elif line in ("Added:", "Removed:", "Changed:"):
+            colored_lines.append(_c(line, "1;97"))
+        else:
+            colored_lines.append(line)
+    return "\n".join(colored_lines)
+
 
 ROOT_DIR = Path(__file__).resolve().parent
 WILDBOT_BIN = ROOT_DIR / ".venv" / "bin" / "wildbot"
@@ -361,9 +393,9 @@ Flags:
     if out_file is not None:
         out_file.parent.mkdir(parents=True, exist_ok=True)
         out_file.write_text(rendered + ("" if rendered.endswith("\n") else "\n"), encoding="utf-8")
-        print(f"Diff written to {out_file}")
+        print(_c(f"Diff written to {out_file}", "1;38;5;82"))
     else:
-        print(rendered)
+        print(_colorize_diff_text(rendered) if output_format == "text" else rendered)
     return 0
 
 
@@ -565,12 +597,14 @@ Examples:
 
 
 def interactive_mode() -> int:
-    print("\n=== WildBot Easy Launcher ===\n")
+    print(_c("\n=== WildBot Easy Launcher ===\n", "1;38;5;208"))
     for key, info in PROFILES.items():
-        print(f"  [{info['number']}] {key:<9} - {info['label']}")
-    print("  [9] results   - View saved scan results")
-    print("  [10] diff     - Compare two saved scans for changes")
-    print("  [q] quit      - Exit\n")
+        num = _c(f"[{info['number']}]", "1;38;5;51")
+        k = _c(f"{key:<9}", "1;38;5;82")
+        print(f"  {num} {k} - {info['label']}")
+    print(f"  {_c('[9]', '1;38;5;51')} {_c('results  ', '1;38;5;214')} - View saved scan results")
+    print(f"  {_c('[10]', '1;38;5;51')} {_c('diff    ', '1;38;5;214')} - Compare two saved scans for changes")
+    print(f"  {_c('[q]', '1;38;5;196')} {_c('quit     ', '1;38;5;196')} - Exit\n")
 
     choice = input("Choose a scan mode (1-10, default 1): ").strip().lower() or "1"
     if choice in {"q", "quit", "exit"}:
@@ -607,6 +641,58 @@ def interactive_mode() -> int:
     return run_subprocess(cmd, out_dir)
 
 
+def _collect_emails_and_domains(out_dir: Path) -> tuple[list[str], list[str]]:
+    emails: set[str] = set()
+    domains: set[str] = set()
+
+    emails_file = out_dir / "emails.txt"
+    if emails_file.is_file():
+        for line in emails_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            val = line.strip()
+            if val:
+                emails.add(val.lower())
+
+    subs_file = out_dir / "subdomains.txt"
+    if subs_file.is_file():
+        for line in subs_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            val = line.strip()
+            if val:
+                domains.add(val.lower())
+
+    json_file = out_dir / "output.json"
+    if json_file.is_file():
+        scan_diff_mod = _load_scan_diff()
+        records = scan_diff_mod.load_events_from_ndjson(json_file, event_types=["EMAIL_ADDRESS", "DNS_NAME"])
+        for rec in records.values():
+            if rec.event_type == "EMAIL_ADDRESS" and rec.display:
+                emails.add(rec.display.lower())
+            elif rec.event_type == "DNS_NAME" and rec.display:
+                domains.add(rec.display.lower())
+
+    return sorted(emails), sorted(domains)
+
+
+def print_scan_results_summary(out_dir: Path, max_items: int = 200) -> None:
+    """Print discovered emails and domains/subdomains to the CLI after a scan finishes."""
+    if not out_dir.is_dir():
+        return
+    emails, domains = _collect_emails_and_domains(out_dir)
+
+    if emails:
+        print(_c(f"\n=== Discovered Emails ({len(emails)}) ===", "1;38;5;207"))
+        for item in emails[:max_items]:
+            print(f"  {_c('•', '1;38;5;207')} {_c(item, '97')}")
+        if len(emails) > max_items:
+            print(_c(f"  ... and {len(emails) - max_items} more (see {out_dir / 'emails.txt'})", "38;5;245"))
+
+    if domains:
+        print(_c(f"\n=== Discovered Domains / Subdomains ({len(domains)}) ===", "1;38;5;51"))
+        for item in domains[:max_items]:
+            print(f"  {_c('•', '1;38;5;82')} {_c(item, '97')}")
+        if len(domains) > max_items:
+            print(_c(f"  ... and {len(domains) - max_items} more (see {out_dir / 'subdomains.txt'})", "38;5;245"))
+
+
 def run_subprocess(cmd: list[str], out_dir: Path | None = None, workspace_name: str | None = None) -> int:
     returncode = 130
     try:
@@ -617,9 +703,10 @@ def run_subprocess(cmd: list[str], out_dir: Path | None = None, workspace_name: 
     finally:
         if out_dir is not None and out_dir.exists():
             summary_path = save_scan_summary(out_dir)
-            print(f"\nScan results auto-saved to: {out_dir}")
+            print_scan_results_summary(out_dir)
+            print(_c(f"\nScan results auto-saved to: {out_dir}", "1;38;5;82"))
             if summary_path is not None:
-                print(f"Summary report saved to:   {summary_path}")
+                print(_c(f"Summary report saved to:   {summary_path}", "38;5;51"))
             if workspace_name and (out_dir / "output.json").is_file():
                 try:
                     ws_mod = _load_workspace()

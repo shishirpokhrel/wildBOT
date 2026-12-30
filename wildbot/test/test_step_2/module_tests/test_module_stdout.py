@@ -123,6 +123,12 @@ class TestStdoutFindingColor(TestStdout):
         colored_info = module._colorize_finding("test", info)
         assert colored_info == "\033[38;2;62;88;140mtest\033[0m"
 
+        # Non-finding events also receive per-type WildBot color coding when color is enabled
+        dns_ev = module_test.scan.make_event("sub.evilcorp.com", "DNS_NAME", dummy=True)
+        colored_dns = module._colorize_event(dns_ev)
+        assert "\033[1;38;5;51m[DNS_NAME]" in colored_dns
+        assert "sub.evilcorp.com" in colored_dns
+
 
 class TestStdoutControlChars(TestStdout):
     module_name = "stdout"

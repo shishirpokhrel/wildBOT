@@ -16,7 +16,7 @@ class hibp(BaseModule):
     }
 
     class Config(BaseModuleConfig):
-        api_key: str = Field("", description="Have I Been Pwned v3 API key", sensitive=True)
+        api_key: str = Field("", description="Have I Been Pwned v3 API key", sensitive=True, mandatory=True)
         api_url: str = Field(
             "https://haveibeenpwned.com/api/v3",
             description="Base HIBP API URL",
@@ -26,7 +26,7 @@ class hibp(BaseModule):
         self.api_key = str(self.config.get("api_key", "") or "").strip()
         self.api_url = str(self.config.get("api_url", "https://haveibeenpwned.com/api/v3")).rstrip("/")
         if not self.api_key:
-            return False, "No HIBP API key configured (modules.hibp.api_key)"
+            return None, "No API key set"
         return True
 
     async def handle_event(self, event):

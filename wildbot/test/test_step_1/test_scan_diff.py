@@ -188,3 +188,24 @@ def test_launcher_auto_saves_to_results_dir_and_writes_summary(tmp_path):
     content = summary_path.read_text(encoding="utf-8")
     assert "example.com" in content
     assert "| `DNS_NAME` | 2 |" in content
+
+
+def test_print_scan_results_summary_prints_emails_and_domains(tmp_path, capsys):
+    import wildbot_cli
+
+    scan_dir = tmp_path / "example.com_emails_20261230"
+    _write_ndjson(
+        scan_dir / "output.json",
+        [
+            {"type": "EMAIL_ADDRESS", "data": "security@example.com", "tags": ["in-scope"]},
+            {"type": "DNS_NAME", "data": "api.example.com", "tags": ["in-scope"]},
+            {"type": "DNS_NAME", "data": "www.example.com", "tags": ["in-scope"]},
+        ],
+    )
+    wildbot_cli.print_scan_results_summary(scan_dir)
+    out = capsys.readouterr().out
+    assert "Discovered Emails (1)" in out
+    assert "security@example.com" in out
+    assert "Discovered Domains / Subdomains (2)" in out
+    assert "api.example.com" in out
+    assert "www.example.com" in out

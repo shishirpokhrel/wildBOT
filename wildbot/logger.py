@@ -17,17 +17,17 @@ loglevel_mapping = {
     "CRITICAL": "CRIT",
 }
 color_mapping = {
-    "DEBUG": 242,  # grey
-    "TRACE": 242,  # red
-    "VERBOSE": 242,  # grey
-    "INFO": 69,  # blue
-    "HUGEINFO": 69,  # blue
-    "SUCCESS": 118,  # green
-    "HUGESUCCESS": 118,  # green
-    "WARNING": 208,  # orange
-    "HUGEWARNING": 208,  # orange
-    "ERROR": 196,  # red
-    "CRITICAL": 196,  # red
+    "DEBUG": 244,  # muted slate
+    "TRACE": 244,  # muted slate
+    "VERBOSE": 244,  # muted slate
+    "INFO": 45,  # bright cyan
+    "HUGEINFO": 51,  # electric cyan
+    "SUCCESS": 82,  # emerald green
+    "HUGESUCCESS": 82,  # emerald green
+    "WARNING": 214,  # amber / gold
+    "HUGEWARNING": 214,  # amber / gold
+    "ERROR": 196,  # vivid red
+    "CRITICAL": 196,  # vivid red
 }
 color_prefix = "\033[1;38;5;"
 color_suffix = "\033[0m"

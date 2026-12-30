@@ -32,6 +32,26 @@ class Stdout(BaseOutputModule):
         "CRITICAL": "CRITICAL",
     }
 
+    # WildBot 256-color palette per event type for rich terminal readability
+    event_type_colors = {
+        "DNS_NAME": 51,  # bright cyan
+        "DNS_NAME_UNRESOLVED": 245,  # muted grey
+        "IP_ADDRESS": 75,  # sky blue
+        "OPEN_TCP_PORT": 220,  # gold / yellow
+        "URL": 82,  # bright emerald green
+        "URL_UNVERIFIED": 114,  # soft green
+        "EMAIL_ADDRESS": 207,  # bright magenta
+        "TECHNOLOGY": 141,  # violet
+        "STORAGE_BUCKET": 208,  # orange
+        "CODE_REPOSITORY": 43,  # teal
+        "VULNERABILITY": 196,  # bright red
+        "SOCIAL": 212,  # pink
+        "ORG_STUB": 117,  # light blue
+        "WAF": 214,  # amber
+        "AZURE_TENANT": 39,  # azure blue
+        "SCAN": 45,  # cyan-blue
+    }
+
     async def setup(self):
         self.text_format = self.config.get("format", "text").strip().lower()
         # guard the unvalidated programmatic path (Scanner(config=...) skips validation),
@@ -67,17 +87,38 @@ class Stdout(BaseOutputModule):
     async def handle_text(self, event, event_json):
         if self.show_event_fields:
             event_str = "\t".join([str(s) for s in event_json.values()])
-        else:
-            event_str = self.human_event_str(event)
-
-        # escape control characters so they can't corrupt the terminal
-        event_str = self.helpers.make_printable(event_str)
-
-        # color findings: severity picks the hue, confidence dims the brightness
-        if event.type == "FINDING" and isinstance(event.data, dict) and self.use_color:
+            event_str = self.helpers.make_printable(event_str)
+        elif self.use_color and event.type == "FINDING" and isinstance(event.data, dict):
+            event_str = self.helpers.make_printable(self.human_event_str(event))
             event_str = self._colorize_finding(event_str, event)
+        elif self.use_color:
+            event_str = self._colorize_event(event)
+        else:
+            event_str = self.helpers.make_printable(self.human_event_str(event))
 
         print(event_str)
+
+    def _colorize_event(self, event):
+        reset = "\033[0m"
+        type_color = self.event_type_colors.get(event.type, 15)
+        raw_type = f"[{event.type}]"
+        padded_type = f"{raw_type:<20}"
+        colored_type = f"\033[1;38;5;{type_color}m{padded_type}{reset}"
+
+        data_str = self.helpers.make_printable(str(event.data_human))
+        colored_data = f"\033[97m{data_str}{reset}"
+
+        mod_str = self.helpers.make_printable(str(event.module_sequence))
+        colored_mod = f"\033[38;5;73m{mod_str}{reset}"
+
+        tags = sorted(getattr(event, "tags", []) or [])
+        if tags:
+            tag_str = self.helpers.make_printable(f"({', '.join(tags)})")
+            colored_tags = f"\t\033[38;5;245m{tag_str}{reset}"
+        else:
+            colored_tags = ""
+
+        return f"{colored_type}\t{colored_data}\t{colored_mod}{colored_tags}"
 
     def _colorize_finding(self, event_str, event):
         severity = str(event.data.get("severity", "INFO")).upper()

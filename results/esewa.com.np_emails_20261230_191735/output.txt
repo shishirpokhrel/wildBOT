@@ -1,0 +1,5 @@
+[SCAN]              	esewa.com.np_emails_20261230_191735 (SCAN:435f954010c69e375288f0c1b61e4170bf9d5305)	SEED
+[DNS_NAME]          	esewa.com.np	SEED	(a-record, domain, in-scope, seed, target)
+[ORG_STUB]          	esewa	speculate
+[FINDING]           	Severity: [LOW] Confidence: [HIGH] DMARC policy on _dmarc.esewa.com.np is set to p=none (monitoring only, not enforced): v=DMARC1; p=none; sp=reject; ruf=mailto:system@esewa.com.np; rf=afrf; pct=100; ri=86400	email_auth_audit	(confidence-high, dmarc-monitoring-only, in-scope, severity-low)
+[SCAN]              	esewa.com.np_emails_20261230_191735 (SCAN:435f954010c69e375288f0c1b61e4170bf9d5305)	SEED
