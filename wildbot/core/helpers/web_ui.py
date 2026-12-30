@@ -84,24 +84,32 @@ def _index_html() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>WildBot Local Dashboard</title>
 <style>
-  :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#f97316; --ok:#22c55e; --bad:#ef4444; }
+  :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#f97316; --accent-hover:#fb923c; --ok:#22c55e; --bad:#ef4444; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:20px 32px; border-bottom:1px solid var(--border); background:#162033; display:flex; justify-content:space-between; align-items:center; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { padding:20px 32px; border-bottom:1px solid var(--border); background:#162033; display:flex; justify-content:space-between; align-items:center; gap:16px; }
   header h1 { margin:0; font-size:20px; color:#fff; }
-  header span { color:var(--muted); font-size:13px; }
-  main { max-width:1280px; margin:0 auto; padding:24px 32px 64px; display:grid; gap:24px; }
-  section { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
-  h2 { margin:0 0 12px; font-size:16px; color:#fff; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted); font-size:11px; text-transform:uppercase; }
-  a.btn, button { background:var(--accent); color:#0f172a; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; text-decoration:none; cursor:pointer; }
-  select { background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-size:13px; }
+  header span { color:var(--muted); font-size:13px; white-space:nowrap; }
+  main { max-width:1320px; margin:0 auto; padding:24px 32px 64px; display:grid; gap:24px; }
+  section { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px; overflow:hidden; }
+  h2 { margin:0 0 14px; font-size:16px; color:#fff; }
+  .table-wrap { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; table-layout:auto; }
+  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:hover td { background:rgba(255,255,255,0.025); }
+  td.col-scan { white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+  th.col-num, td.col-num { text-align:center; white-space:nowrap; width:110px; }
+  td.col-files { color:var(--muted); font-size:12px; line-height:1.55; }
+  th.col-action, td.col-action { text-align:right; white-space:nowrap; width:130px; }
+  a.btn, button { display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; background:var(--accent); color:#0f172a; border:none; border-radius:6px; padding:7px 14px; font-size:12px; font-weight:700; line-height:1.2; text-decoration:none; cursor:pointer; transition:background 0.15s ease; }
+  a.btn:hover, button:hover { background:var(--accent-hover); }
+  select { background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 12px; font-size:13px; max-width:100%; }
   .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
-  pre { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:12px; max-height:360px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .card { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px; }
+  pre { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; font-size:12px; max-height:360px; margin:0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .card { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:14px; }
   .muted { color:var(--muted); font-size:12px; }
 </style>
 </head>
@@ -113,10 +121,19 @@ def _index_html() -> str:
 <main>
   <section>
     <h2>Saved Scan Results</h2>
-    <table>
-      <thead><tr><th>Scan</th><th>Subdomains</th><th>Files</th><th>Action</th></tr></thead>
-      <tbody id="scans-body"><tr><td colspan="4" class="muted">Loading scans...</td></tr></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Scan</th>
+            <th class="col-num">Subdomains</th>
+            <th>Files</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="scans-body"><tr><td colspan="4" class="muted">Loading scans...</td></tr></tbody>
+      </table>
+    </div>
   </section>
   <section>
     <h2>Attack Surface Diff</h2>
@@ -142,10 +159,10 @@ async function init() {
     tbody.innerHTML = '<tr><td colspan="4" class="muted">No saved scans yet. Run ./run-wildbot to create one.</td></tr>';
   } else {
     tbody.innerHTML = scans.map(s => `<tr>
-      <td><code>${esc(s.id)}</code></td>
-      <td>${s.subdomains}</td>
-      <td class="muted">${esc(s.files.join(", "))}</td>
-      <td>${s.has_json || s.has_report ? `<a class="btn" target="_blank" href="/scan/${encodeURIComponent(s.location)}/${encodeURIComponent(s.name)}/report">Open Report</a>` : '<span class="muted">No JSON</span>'}</td>
+      <td class="col-scan">${esc(s.id)}</td>
+      <td class="col-num">${s.subdomains}</td>
+      <td class="col-files">${esc(s.files.join(", "))}</td>
+      <td class="col-action">${s.has_json || s.has_report ? `<a class="btn" target="_blank" href="/scan/${encodeURIComponent(s.location)}/${encodeURIComponent(s.name)}/report">Open Report</a>` : '<span class="muted">No JSON</span>'}</td>
     </tr>`).join("");
   }
   const jsonScans = scans.filter(s => s.has_json);
@@ -274,4 +291,7 @@ def create_web_ui_server(
 
             self._send_json({"error": "Not found"}, status=HTTPStatus.NOT_FOUND)
 
-    return ThreadingHTTPServer((host, int(port)), Handler)
+    class _ReusableThreadingHTTPServer(ThreadingHTTPServer):
+        allow_reuse_address = True
+
+    return _ReusableThreadingHTTPServer((host, int(port)), Handler)

@@ -7,6 +7,7 @@ A friendly interactive & shortcut wrapper around WildBot.
 from __future__ import annotations
 
 import datetime as dt
+import errno
 import importlib.util
 import os
 import re
@@ -528,18 +529,35 @@ def run_workspace(args: list[str]) -> int:
 
 def run_ui(args: list[str]) -> int:
     port = 8080
+    explicit_port = False
     idx = 0
     while idx < len(args):
         if args[idx] in {"-p", "--port"} and idx + 1 < len(args):
             idx += 1
             port = int(args[idx])
+            explicit_port = True
         elif args[idx] in {"-h", "--help"}:
             print("Usage: ./run-wildbot ui [--port 8080]")
             return 0
         idx += 1
     ui_mod = _load_web_ui()
-    server = ui_mod.create_web_ui_server(RESULTS_DIR, SCANS_DIR, host="127.0.0.1", port=port)
-    print(f"WildBot Local Dashboard running at http://127.0.0.1:{port} (Press Ctrl+C to stop)")
+    server = None
+    chosen_port = port
+    candidates = [port] + (list(range(port + 1, port + 20)) + [0] if not explicit_port else [port + 1, port + 2, 0])
+    for candidate in candidates:
+        try:
+            server = ui_mod.create_web_ui_server(RESULTS_DIR, SCANS_DIR, host="127.0.0.1", port=candidate)
+            chosen_port = server.server_address[1]
+            break
+        except OSError as exc:
+            if exc.errno != errno.EADDRINUSE:
+                raise
+    if server is None:
+        print(_c(f"Error: could not bind WildBot Local Dashboard near port {port}.", "1;38;5;196"))
+        return 1
+    if chosen_port != port:
+        print(_c(f"Port {port} is already in use; using port {chosen_port} instead.", "1;38;5;214"))
+    print(_c(f"WildBot Local Dashboard running at http://127.0.0.1:{chosen_port} (Press Ctrl+C to stop)", "1;38;5;82"))
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -10,7 +10,8 @@
 
 ### 1. Recursive OSINT & Reconnaissance Engine
 - **120+ async modules** covering subdomain discovery, DNS brute-forcing & mutations, web spidering, technology fingerprinting, port scanning, cloud bucket enumeration, code repositories, and email/identity harvesting.
-- **Fast & Full Modes:** Choose `passive` or `subs-fast` (passive APIs + minimal DNS, skipping heavy brute-force) for rapid recon, or `subs` / `full` for deep discovery.
+- **Focused, Fast Profiles:** `emails` searches **emails only** (fast passive, no subdomain/cloud bloat), `subs` / `subs-fast` search **subdomains only** with minimal DNS resolution, `cloud` handles cloud assets separately, and `full` runs end-to-end attack surface discovery.
+- **WildBot Color-Coded CLI:** Live per-event-type color coding (`DNS_NAME`, `EMAIL_ADDRESS`, `URL`, `OPEN_TCP_PORT`, `TECHNOLOGY`, `STORAGE_BUCKET`, `FINDING`, `VULNERABILITY`, etc.), custom logger palette, colorized `diff` output (`+` green, `-` red, `~` amber), and automatic `NO_COLOR` / non-TTY support.
 
 ### 2. Pentest & Passive Security Hygiene Audits
 - **`http_security_audit`:** Zero-extra-request audit of HTTP responses for dangerous CORS (`Access-Control-Allow-Origin: *` + credentials), missing baseline security headers (HSTS, CSP, `X-Frame-Options`, `X-Content-Type-Options`), and insecure cookie attributes (`HttpOnly`, `Secure`, `SameSite`).
@@ -24,7 +25,7 @@
 - **YAML Correlation Engine (`correlate`):** SpiderFoot-style cross-event correlation rules (`wildbot/presets/correlations/`) that combine multiple signals into high-confidence alerts (`correlations.json` & `correlations.md`) — including phishing/spoofing exposure, misconfigured web surfaces, cloud exposure, and exposed services.
 - **Threat Reputation & Breach Enrichment:**
   - `threat_reputation`: Keyless DNSBL checks for IPv4 (`zen.spamhaus.org`, `b.barracudacentral.org`) and domains (`dbl.spamhaus.org`).
-  - `hibp`: Optional Have I Been Pwned v3 API checks for breached corporate email addresses.
+  - `hibp`: Optional Have I Been Pwned v3 API checks for breached corporate email addresses (gracefully skipped when no API key is configured).
 - **Standard Security Outputs:**
   - `sarif`: **SARIF 2.1.0** (`output.sarif`) for GitHub Code Scanning, GitLab, and CI/CD security gates.
   - `stix`: **STIX 2.1** threat intelligence bundle (`output.stix.json`) for MISP / OpenCTI.
@@ -32,10 +33,10 @@
   - Plus native `json`, `csv`, `txt`, `sqlite`, `postgres`, `neo4j`, `splunk`, `elastic`, `slack`, `discord`, `teams`, and `webhook` outputs.
 
 ### 4. Interactive Reporting, Persistent Workspaces & Local Web UI
-- **Auto-Saved `results/` Folder:** Every scan automatically saves its outputs into `./results/<target>_<profile>_<timestamp>/` along with an auto-generated `summary.md` and offline interactive `report.html` (even if interrupted with `Ctrl+C`).
+- **Auto-Saved `results/` Folder & CLI Summary:** Every scan automatically saves its outputs into `./results/<target>_<profile>_<timestamp>/` along with an auto-generated `summary.md` and offline interactive `report.html` (even on `Ctrl+C`), and prints a color-coded list of **Discovered Emails** and **Discovered Domains / Subdomains** directly in the terminal upon completion.
 - **Interactive Pentest HTML Report (`html_report`):** Offline single-file `report.html` featuring a 0–100 risk score, severity breakdown, searchable/filterable asset tabs, discovery-chain provenance, and `NEW` diff badges.
 - **Persistent SQLite Workspaces (`./run-wildbot workspace`):** Recon-ng-style multi-scan asset database (`results/workspaces/<name>.db`) tracking `first_seen`, `last_seen`, `seen_count`, tags, and severity across engagements.
-- **Local Offline Browser Dashboard (`./run-wildbot ui`):** Localhost-only (`127.0.0.1`) web UI to browse saved scans, open `report.html`, compare any two scans side-by-side, and inspect workspaces.
+- **Local Offline Browser Dashboard (`./run-wildbot ui`):** Localhost-only (`127.0.0.1`) web UI with automatic free-port fallback if port `8080` is busy — browse saved scans, open `report.html`, compare any two scans side-by-side, and inspect workspaces.
 
 ---
 
