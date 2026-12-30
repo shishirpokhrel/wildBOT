@@ -1,0 +1,20 @@
+description: Security & pentest audit (web, tech, HTTP headers/CORS/cookies, SPF/DMARC, RDAP/WHOIS, DNSBL, BadDNS + HTML/SARIF/Correlations/Diff)
+
+include:
+  - web
+  - tech-detect
+  - baddns
+
+modules:
+  - http_security_audit
+  - email_auth_audit
+  - rdap_whois
+  - threat_reputation
+
+output_modules:
+  - txt
+  - json
+  - html_report
+  - sarif
+  - correlate
+  - diff

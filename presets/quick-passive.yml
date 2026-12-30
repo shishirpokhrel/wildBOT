@@ -1,0 +1,10 @@
+description: Safe, fast passive reconnaissance (no direct traffic to target)
+
+flags:
+  - subdomain-enum
+  - passive
+
+output_modules:
+  - txt
+  - json
+  - subdomains

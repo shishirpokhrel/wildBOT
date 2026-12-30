@@ -1,0 +1,14 @@
+id: high_risk_web_surface
+title: Misconfigured Web Attack Surface
+severity: HIGH
+group_by: host
+description: "Host {scope} exposes a web application with high-risk CORS or missing baseline security headers."
+remediation: "Restrict Access-Control-Allow-Origin to explicit trusted origins and enforce HSTS, CSP, X-Frame-Options, and Secure/HttpOnly cookies."
+match_all_types:
+  - URL
+  - FINDING
+match_any_tags:
+  - cors-misconfiguration
+  - missing-security-headers
+  - insecure-cookies
+min_events: 2

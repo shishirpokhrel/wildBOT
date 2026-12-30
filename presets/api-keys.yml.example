@@ -1,0 +1,24 @@
+# Optional API keys for richer WILDBOT results.
+# Copy this file to `presets/api-keys.yml` and fill in any keys you have.
+# `run-wildbot` will automatically load `presets/api-keys.yml` if it exists.
+
+description: Personal API keys for WILDBOT modules
+
+config:
+  modules:
+    # Free tier / popular OSINT keys:
+    # shodan_dns:
+    #   api_key: ""
+    # virustotal:
+    #   api_key: ""
+    # securitytrails:
+    #   api_key: ""
+    # chaos:
+    #   api_key: ""
+    # github_codesearch:
+    #   api_key: ""
+    # censys:
+    #   api_id: ""
+    #   api_secret: ""
+    # hunterio:
+    #   api_key: ""

@@ -1,0 +1,1 @@
+::: wildbot.modules.base.BaseModule

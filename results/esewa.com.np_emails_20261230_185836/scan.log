@@ -1,0 +1,405 @@
+2026-12-30 18:58:58,764 [INFO] wildbot.scanner scanner.py:1418 WILDBOT version: 3.1.1
+2026-12-30 18:58:58,764 [HUGESUCCESS] wildbot.scanner logger.py:161 Starting scan esewa.com.np_emails_20261230_185836
+2026-12-30 18:58:59,136 [INFO] wildbot.modules.dnsbrute base.py:1773 Brute-forcing 5,000 subdomains for esewa.com.np (source: esewa.com.np)
+2026-12-30 18:58:59,148 [WARNING] wildbot.core.helpers.asn asn.py:78 ASN lookup failed for IP 103.255.126.9: ASNDBClient.__init__() got an unexpected keyword argument 'wildbot_io_api_key'
+2026-12-30 18:58:59,248 [WARNING] wildbot.core.helpers.asn asn.py:78 ASN lookup failed for IP 103.255.126.224: ASNDBClient.__init__() got an unexpected keyword argument 'wildbot_io_api_key'
+2026-12-30 18:58:59,253 [WARNING] wildbot.core.helpers.asn asn.py:78 ASN lookup failed for IP 103.255.126.8: ASNDBClient.__init__() got an unexpected keyword argument 'wildbot_io_api_key'
+2026-12-30 18:58:59,258 [WARNING] wildbot.core.helpers.asn asn.py:78 ASN lookup failed for IP 103.255.126.6: ASNDBClient.__init__() got an unexpected keyword argument 'wildbot_io_api_key'
+2026-12-30 18:58:59,259 [WARNING] wildbot.core.helpers.asn asn.py:78 ASN lookup failed for IP 103.255.126.76: ASNDBClient.__init__() got an unexpected keyword argument 'wildbot_io_api_key'
+2026-12-30 18:58:59,259 [CRITICAL] wildbot.core.helpers.asn asn.py:63 ASN lookups disabled for the rest of this scan after 5 consecutive failures. The wildbot.io ASN API could not be reached (this may be due to regional network restrictions). ASN enrichment data will not be available.
+2026-12-30 18:59:05,790 [INFO] wildbot.modules.dnsbrute base.py:1773 Brute-forcing 5,000 subdomains for _tls.esewa.com.np (source: _sip._tls.esewa.com.np)
+2026-12-30 18:59:08,224 [ERROR] wildbot.modules.shodan_idb base.py:1869 Setting error state: Setting error state due to 10 failed HTTP requests
+2026-12-30 18:59:09,797 [INFO] wildbot.modules.dnsbrute base.py:1773 Brute-forcing 5,000 subdomains for _tcp.esewa.com.np (source: _sipfederationtls._tcp.esewa.com.np)
+2026-12-30 18:59:13,772 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) baddns(475:8:0), wayback(222:1:0), http(141:67:0), crt(183:1:0), bucket_amazon(180:1:0), bucket_digitalocean(176:1:0), bucket_hetzner(173:1:0), bucket_microsoft(166:1:0), bucket_firebase(159:1:0), bucket_google(153:1:0), speculate(0:0:9), dnsresolve(0:7:0), baddns_zone(0:4:0), excavate(1:3:0), cloudcheck(0:0:1), python(1:0:0)
+2026-12-30 18:59:13,772 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 158, URL: 39, OPEN_TCP_PORT: 39, FINDING: 3 (3 INFO), ORG_STUB: 2, IP_ADDRESS: 2, SOCIAL: 2, SCAN: 1, AZURE_TENANT: 1
+2026-12-30 18:59:13,772 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: 44 events in queue (11,156 processed in the past 15 seconds)
+2026-12-30 18:59:28,773 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) baddns(418:8:0), http(213:67:0), wayback(231:1:0), crt(192:1:0), bucket_amazon(185:1:0), bucket_digitalocean(177:1:0), bucket_hetzner(168:1:0), bucket_microsoft(138:1:0), bucket_firebase(119:1:0), bucket_google(110:1:0)
+2026-12-30 18:59:28,773 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 159, URL: 39, OPEN_TCP_PORT: 39, FINDING: 3 (3 INFO), ORG_STUB: 2, IP_ADDRESS: 2, SOCIAL: 2, SCAN: 1, AZURE_TENANT: 1
+2026-12-30 18:59:28,773 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (985 processed in the past 15 seconds)
+2026-12-30 18:59:42,460 [INFO] wildbot.modules.crt base.py:1773 Error parsing results for query "esewa.com.np" (status code 502)
+2026-12-30 18:59:43,774 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) baddns(349:8:0), wayback(253:1:0), bucket_amazon(182:1:0), bucket_hetzner(165:1:0), bucket_digitalocean(163:1:0), bucket_microsoft(64:1:0), http(0:4:0)
+2026-12-30 18:59:43,774 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 159, URL: 55, OPEN_TCP_PORT: 41, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1
+2026-12-30 18:59:43,774 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (3,506 processed in the past 15 seconds)
+2026-12-30 18:59:58,775 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) wayback(253:1:0), baddns(213:8:0), bucket_amazon(179:1:0), bucket_digitalocean(151:1:0), bucket_hetzner(137:1:0), http(0:4:0)
+2026-12-30 18:59:58,775 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 159, URL: 55, OPEN_TCP_PORT: 41, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1
+2026-12-30 18:59:58,775 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (78 processed in the past 15 seconds)
+2026-12-30 19:00:13,777 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) wayback(253:1:0), bucket_amazon(177:1:0), bucket_hetzner(116:1:0), bucket_digitalocean(113:1:0), baddns(54:8:0)
+2026-12-30 19:00:13,777 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 159, URL: 55, OPEN_TCP_PORT: 41, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1
+2026-12-30 19:00:13,777 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (70 processed in the past 15 seconds)
+2026-12-30 19:00:28,778 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) wayback(255:1:0), bucket_amazon(175:1:0), bucket_digitalocean(70:1:0), bucket_hetzner(37:1:0)
+2026-12-30 19:00:28,778 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 159, URL: 55, OPEN_TCP_PORT: 41, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:00:28,778 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (74 processed in the past 15 seconds)
+2026-12-30 19:00:43,779 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) wayback(255:1:0), bucket_amazon(172:1:0), bucket_digitalocean(22:1:0)
+2026-12-30 19:00:43,779 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 159, URL: 55, OPEN_TCP_PORT: 41, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:00:43,779 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (12 processed in the past 15 seconds)
+2026-12-30 19:00:58,781 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(190:1:0), bucket_digitalocean(14:1:0), http(0:3:0)
+2026-12-30 19:00:58,781 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:00:58,781 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (609 processed in the past 15 seconds)
+2026-12-30 19:01:13,782 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(186:1:0)
+2026-12-30 19:01:13,782 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:01:13,782 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (3 processed in the past 15 seconds)
+2026-12-30 19:01:28,782 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(185:1:0)
+2026-12-30 19:01:28,783 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:01:28,783 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:01:43,784 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(183:1:0)
+2026-12-30 19:01:43,784 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:01:43,784 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:01:58,785 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(179:1:0)
+2026-12-30 19:01:58,785 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:01:58,785 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:02:13,786 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(173:1:0)
+2026-12-30 19:02:13,786 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:02:13,786 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:02:28,787 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(171:1:0)
+2026-12-30 19:02:28,787 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:02:28,787 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:02:43,788 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(159:1:0)
+2026-12-30 19:02:43,788 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:02:43,788 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:02:58,790 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(157:1:0)
+2026-12-30 19:02:58,790 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:02:58,790 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:03:13,790 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(145:1:0)
+2026-12-30 19:03:13,791 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:03:13,791 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:03:28,792 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(132:1:0)
+2026-12-30 19:03:28,792 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:03:28,792 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:03:43,792 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(114:1:0)
+2026-12-30 19:03:43,792 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:03:43,792 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:03:58,794 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(113:1:0)
+2026-12-30 19:03:58,794 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:03:58,794 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:13,795 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(101:1:0)
+2026-12-30 19:04:13,795 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:13,795 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:04:28,796 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(99:1:0)
+2026-12-30 19:04:28,797 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:28,797 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:40,076 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:04:40,076 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(95:1:0)
+2026-12-30 19:04:40,076 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:40,076 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:40,076 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:40,283 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:04:40,284 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(95:1:0)
+2026-12-30 19:04:40,284 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:40,284 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:40,284 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:40,420 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to INFO
+2026-12-30 19:04:40,421 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(95:1:0)
+2026-12-30 19:04:40,421 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:40,421 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:43,798 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(93:1:0)
+2026-12-30 19:04:43,798 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:43,798 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:04:48,175 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:04:48,175 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(93:1:0)
+2026-12-30 19:04:48,175 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:48,175 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:48,175 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:48,612 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:04:48,612 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(93:1:0)
+2026-12-30 19:04:48,612 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:48,612 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:48,612 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:49,783 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to INFO
+2026-12-30 19:04:49,783 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(93:1:0)
+2026-12-30 19:04:49,783 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:49,783 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:51,010 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:04:51,010 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:51,010 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:51,010 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:51,010 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:04:52,616 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:04:52,616 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:52,616 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:52,616 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:52,616 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:04:56,921 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to INFO
+2026-12-30 19:04:56,921 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:56,921 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:56,921 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:57,445 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:04:57,445 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:57,445 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:57,445 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:57,445 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:58,120 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:04:58,121 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:58,121 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:58,121 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:58,121 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:58,689 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to INFO
+2026-12-30 19:04:58,689 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:58,689 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:58,689 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:58,799 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:58,799 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:58,799 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:04:59,005 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:04:59,005 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(92:1:0)
+2026-12-30 19:04:59,005 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:04:59,005 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:04:59,005 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:05:02,112 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:05:02,112 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(89:1:0)
+2026-12-30 19:05:02,112 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:02,112 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:05:02,112 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:05:04,195 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to INFO
+2026-12-30 19:05:04,195 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(89:1:0)
+2026-12-30 19:05:04,195 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:04,195 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:05:05,366 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:05:05,366 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(89:1:0)
+2026-12-30 19:05:05,366 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:05,366 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:05:05,366 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:05:13,801 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(86:1:0)
+2026-12-30 19:05:13,801 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:13,801 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:05:13,801 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:05:28,802 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(85:1:0)
+2026-12-30 19:05:28,802 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:28,802 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:05:28,802 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:05:43,803 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(58:1:0)
+2026-12-30 19:05:43,803 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:43,803 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:05:43,803 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (3 processed in the past 15 seconds)
+2026-12-30 19:05:58,805 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(50:1:0)
+2026-12-30 19:05:58,805 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:05:58,805 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:05:58,805 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:06:13,807 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(24:1:0)
+2026-12-30 19:06:13,807 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:06:13,807 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:06:13,807 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:06:28,808 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(20:1:0)
+2026-12-30 19:06:28,808 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:06:28,808 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:06:28,809 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:06:43,810 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(11:1:0)
+2026-12-30 19:06:43,810 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:06:43,810 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:06:43,810 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:06:58,811 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(1:1:0)
+2026-12-30 19:06:58,811 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:06:58,811 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:06:58,811 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:07:01,301 [INFO] wildbot.scanner scanner.py:964 Finishing scan
+2026-12-30 19:07:01,302 [VERBOSE] wildbot.scanner logger.py:161 Completed finish()
+2026-12-30 19:07:01,303 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 esewa.com.np has 46 subdomains
+2026-12-30 19:07:01,381 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 41,116 mutations against esewa.com.np (1/3)
+2026-12-30 19:07:13,812 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) dnsbrute_mutations(0:1:0)
+2026-12-30 19:07:13,812 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 181, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:07:13,812 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:07:13,812 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (0 processed in the past 15 seconds)
+2026-12-30 19:07:18,945 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of esewa.com.np: 161 resolved, 41,055 no record, 0 unanswered
+2026-12-30 19:07:19,009 [WARNING] wildbot.modules.dnsbrute_mutations base.py:1837 Error sanitizing event data "hcmx-.esewa.com.np" for type "DNS_NAME": Validation failed for ('hcmx-.esewa.com.np',), {}: Invalid hostname: "hcmx-.esewa.com.np"
+2026-12-30 19:07:19,118 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 0 mutations against esewa.com.np because there are less than 10
+2026-12-30 19:07:19,118 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 _tls.esewa.com.np has 1 subdomains
+2026-12-30 19:07:19,122 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 1,045 mutations against _tls.esewa.com.np (2/3)
+2026-12-30 19:07:19,700 [VERBOSE] wildbot.modules.http logger.py:161 Handling batch of 1 events
+2026-12-30 19:07:21,415 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of _tls.esewa.com.np: 3 resolved, 1,142 no record, 0 unanswered
+2026-12-30 19:07:21,421 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 7 mutations against _tls.esewa.com.np because there are less than 10
+2026-12-30 19:07:21,421 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 _tcp.esewa.com.np has 1 subdomains
+2026-12-30 19:07:21,424 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 1,337 mutations against _tcp.esewa.com.np (3/3)
+2026-12-30 19:07:23,791 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of _tcp.esewa.com.np: 3 resolved, 1,434 no record, 0 unanswered
+2026-12-30 19:07:23,797 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 0 mutations against _tcp.esewa.com.np because there are less than 10
+2026-12-30 19:07:28,813 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) http(89:1:0), bucket_amazon(29:1:0), bucket_digitalocean(23:1:0), bucket_hetzner(23:1:0), bucket_google(19:1:0), bucket_microsoft(19:1:0), bucket_firebase(16:1:0), baddns(0:1:0)
+2026-12-30 19:07:28,813 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 211, URL: 56, OPEN_TCP_PORT: 42, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:07:28,813 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:07:28,813 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2,125 processed in the past 15 seconds)
+2026-12-30 19:07:29,702 [VERBOSE] wildbot.modules.http logger.py:161 Finished handling batch of 1 events
+2026-12-30 19:07:29,703 [VERBOSE] wildbot.modules.http logger.py:161 Handling batch of 47 events
+2026-12-30 19:07:30,693 [VERBOSE] wildbot.core.helpers.web logger.py:161 is_http_wildcard_host: https://rc-web.esewa.com.np:443 is an HTTP wildcard responder
+2026-12-30 19:07:30,698 [VERBOSE] wildbot.core.helpers.web logger.py:161 is_http_wildcard_host: http://presignedv.esewa.com.np:80 is an HTTP wildcard responder
+2026-12-30 19:07:31,197 [VERBOSE] wildbot.core.helpers.web logger.py:161 is_http_wildcard_host: http://presigned-cdn.esewa.com.np:80 is an HTTP wildcard responder
+2026-12-30 19:07:39,705 [VERBOSE] wildbot.modules.http logger.py:161 Finished handling batch of 47 events
+2026-12-30 19:07:39,706 [VERBOSE] wildbot.modules.http logger.py:161 Handling batch of 3 events
+2026-12-30 19:07:43,814 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(36:1:0), bucket_hetzner(28:1:0), bucket_digitalocean(23:1:0), http(5:3:0), bucket_microsoft(4:1:0)
+2026-12-30 19:07:43,815 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:07:43,815 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:07:43,815 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1,159 processed in the past 15 seconds)
+2026-12-30 19:07:58,816 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(35:1:0), bucket_digitalocean(15:1:0), bucket_hetzner(14:1:0), http(5:3:0)
+2026-12-30 19:07:58,816 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:07:58,816 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:07:58,816 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (14 processed in the past 15 seconds)
+2026-12-30 19:08:00,712 [VERBOSE] wildbot.modules.http logger.py:161 Finished handling batch of 3 events
+2026-12-30 19:08:11,355 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:08:11,355 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(32:1:0), bucket_digitalocean(6:1:0), bucket_hetzner(4:1:0)
+2026-12-30 19:08:11,355 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:11,355 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:11,355 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (15 processed in the past 15 seconds)
+2026-12-30 19:08:11,473 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to INFO
+2026-12-30 19:08:11,473 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(32:1:0), bucket_digitalocean(6:1:0), bucket_hetzner(4:1:0)
+2026-12-30 19:08:11,473 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:11,473 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (15 processed in the past 15 seconds)
+2026-12-30 19:08:11,667 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to VERBOSE
+2026-12-30 19:08:11,668 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(32:1:0), bucket_digitalocean(6:1:0), bucket_hetzner(4:1:0)
+2026-12-30 19:08:11,668 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:11,668 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:11,668 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (14 processed in the past 15 seconds)
+2026-12-30 19:08:12,507 [HUGEINFO] wildbot.cli logger.py:161 Setting log level to DEBUG
+2026-12-30 19:08:12,507 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(32:1:0), bucket_digitalocean(6:1:0), bucket_hetzner(4:1:0)
+2026-12-30 19:08:12,507 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:12,507 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:12,507 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (14 processed in the past 15 seconds)
+2026-12-30 19:08:13,817 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(32:1:0), bucket_digitalocean(5:1:0), bucket_hetzner(3:1:0)
+2026-12-30 19:08:13,817 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:13,817 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:13,817 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (15 processed in the past 15 seconds)
+2026-12-30 19:08:28,823 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(31:1:0)
+2026-12-30 19:08:28,823 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:28,823 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:28,823 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (3 processed in the past 15 seconds)
+2026-12-30 19:08:43,830 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(29:1:0)
+2026-12-30 19:08:43,830 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:43,830 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:43,830 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:08:58,836 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(27:1:0)
+2026-12-30 19:08:58,836 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:08:58,836 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:08:58,836 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:09:13,842 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(25:1:0)
+2026-12-30 19:09:13,843 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:09:13,843 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:09:13,843 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:09:28,850 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(22:1:0)
+2026-12-30 19:09:28,850 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:09:28,850 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:09:28,850 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:09:43,857 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(19:1:0)
+2026-12-30 19:09:43,857 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:09:43,857 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:09:43,857 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:09:58,863 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(18:1:0)
+2026-12-30 19:09:58,863 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:09:58,863 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:09:58,863 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:10:13,870 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(15:1:0)
+2026-12-30 19:10:13,870 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:10:13,870 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:10:13,870 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:10:28,877 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(14:1:0)
+2026-12-30 19:10:28,877 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:10:28,877 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:10:28,877 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:10:43,884 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(10:1:0)
+2026-12-30 19:10:43,884 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:10:43,884 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:10:43,884 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:10:58,891 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(9:1:0)
+2026-12-30 19:10:58,891 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:10:58,891 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:10:58,891 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (1 processed in the past 15 seconds)
+2026-12-30 19:11:13,897 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) bucket_amazon(2:1:0)
+2026-12-30 19:11:13,897 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:11:13,897 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:11:13,897 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (2 processed in the past 15 seconds)
+2026-12-30 19:11:19,337 [INFO] wildbot.scanner scanner.py:964 Finishing scan
+2026-12-30 19:11:19,338 [VERBOSE] wildbot.scanner logger.py:161 Completed finish()
+2026-12-30 19:11:19,339 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 esewa.com.np has 70 subdomains
+2026-12-30 19:11:19,420 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 20,416 mutations against esewa.com.np (1/3)
+2026-12-30 19:11:28,904 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) dnsbrute_mutations(0:1:0)
+2026-12-30 19:11:28,904 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 222, URL: 76, OPEN_TCP_PORT: 60, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:11:28,904 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:11:28,904 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (0 processed in the past 15 seconds)
+2026-12-30 19:11:29,016 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of esewa.com.np: 47 resolved, 20,469 no record, 0 unanswered
+2026-12-30 19:11:29,138 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 0 mutations against esewa.com.np because there are less than 10
+2026-12-30 19:11:29,138 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 _tls.esewa.com.np has 1 subdomains
+2026-12-30 19:11:29,142 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 48 mutations against _tls.esewa.com.np (2/3)
+2026-12-30 19:11:29,577 [VERBOSE] wildbot.modules.http logger.py:161 Handling batch of 1 events
+2026-12-30 19:11:29,683 [VERBOSE] wildbot.modules.http logger.py:161 Finished handling batch of 1 events
+2026-12-30 19:11:29,683 [VERBOSE] wildbot.modules.http logger.py:161 Handling batch of 1 events
+2026-12-30 19:11:29,698 [VERBOSE] wildbot.modules.http logger.py:161 Finished handling batch of 1 events
+2026-12-30 19:11:30,152 [VERBOSE] wildbot.modules.http logger.py:161 Handling batch of 1 events
+2026-12-30 19:11:30,473 [VERBOSE] wildbot.core.helpers.web logger.py:161 is_http_wildcard_host: http://presignedv1.esewa.com.np:80 is an HTTP wildcard responder
+2026-12-30 19:11:30,507 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of _tls.esewa.com.np: 0 resolved, 148 no record, 0 unanswered
+2026-12-30 19:11:30,507 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 _tcp.esewa.com.np has 1 subdomains
+2026-12-30 19:11:30,510 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 48 mutations against _tcp.esewa.com.np (3/3)
+2026-12-30 19:11:32,531 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of _tcp.esewa.com.np: 0 resolved, 148 no record, 0 unanswered
+2026-12-30 19:11:43,911 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Modules running (incoming:processing:outgoing) http(2:1:0)
+2026-12-30 19:11:43,911 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: Events produced so far: DNS_NAME: 224, URL: 78, OPEN_TCP_PORT: 62, EMAIL_ADDRESS: 8, FINDING: 3 (3 INFO), SOCIAL: 3, ORG_STUB: 2, IP_ADDRESS: 2, SCAN: 1, AZURE_TENANT: 1, STORAGE_BUCKET: 1
+2026-12-30 19:11:43,911 [VERBOSE] wildbot.scanner logger.py:161 esewa.com.np_emails_20261230_185836: Modules errored: 1 (shodan_idb)
+2026-12-30 19:11:43,911 [INFO] wildbot.scanner scanner.py:1418 esewa.com.np_emails_20261230_185836: No events in queue (309 processed in the past 15 seconds)
+2026-12-30 19:11:51,159 [VERBOSE] wildbot.modules.http logger.py:161 Finished handling batch of 1 events
+2026-12-30 19:11:51,159 [INFO] wildbot.scanner scanner.py:964 Finishing scan
+2026-12-30 19:11:51,160 [VERBOSE] wildbot.scanner logger.py:161 Completed finish()
+2026-12-30 19:11:51,161 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 esewa.com.np has 71 subdomains
+2026-12-30 19:11:51,218 [INFO] wildbot.modules.dnsbrute_mutations base.py:1773 Trying 910 mutations against esewa.com.np (1/3)
+2026-12-30 19:11:53,494 [VERBOSE] wildbot.helper.dns.brute logger.py:161 Brute-force of esewa.com.np: 2 resolved, 1,008 no record, 0 unanswered
+2026-12-30 19:11:53,555 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 0 mutations against esewa.com.np because there are less than 10
+2026-12-30 19:11:53,555 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 _tls.esewa.com.np has 1 subdomains
+2026-12-30 19:11:53,558 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 3 mutations against _tls.esewa.com.np because there are less than 10
+2026-12-30 19:11:53,558 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 _tcp.esewa.com.np has 1 subdomains
+2026-12-30 19:11:53,560 [VERBOSE] wildbot.modules.dnsbrute_mutations logger.py:161 Skipping 3 mutations against _tcp.esewa.com.np because there are less than 10
+2026-12-30 19:11:53,776 [VERBOSE] wildbot.scanner logger.py:161 Completed final finish()
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | Module              | Produced                             | Consumed                                 |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +=====================+======================================+==========================================+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | speculate           | 85 (21 DNS_NAME, 62 OPEN_TCP_PORT, 2 | 846 (1 AZURE_TENANT, 138 DNS_NAME, 257   |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 |                     | ORG_STUB)                            | DNS_NAME_UNRESOLVED, 78 HTTP_RESPONSE,   |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | 111 IP_ADDRESS, 1 STORAGE_BUCKET, 78     |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | URL, 182 URL_UNVERIFIED)                 |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | http                | 62 (62 URL)                          | 170 (144 OPEN_TCP_PORT, 26               |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | URL_UNVERIFIED)                          |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | excavate            | 40 (15 DNS_NAME, 8 EMAIL_ADDRESS, 1  | 78 (78 HTTP_RESPONSE)                    |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 |                     | FINDING, 16 URL)                     |                                          |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | dnsbrute            | 30 (30 DNS_NAME)                     | 3 (3 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | dnsbrute_mutations  | 25 (25 DNS_NAME)                     | 74 (74 DNS_NAME)                         |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | subdomaincenter     | 24 (24 DNS_NAME)                     | 1 (1 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | wayback             | 21 (21 DNS_NAME)                     | 79 (1 DNS_NAME, 78 URL)                  |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | CNAME               | 21 (21 DNS_NAME)                     | 0                                        |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | sslcert             | 14 (14 DNS_NAME)                     | 78 (78 HTTP_RESPONSE)                    |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | anubisdb            | 11 (11 DNS_NAME)                     | 1 (1 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | rapiddns            | 10 (10 DNS_NAME)                     | 1 (1 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | crt_db              | 8 (8 DNS_NAME)                       | 1 (1 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | host                | 7 (7 DNS_NAME)                       | 0                                        |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | NS                  | 6 (6 DNS_NAME)                       | 0                                        |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | certspotter         | 3 (3 DNS_NAME)                       | 1 (1 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | social              | 3 (3 SOCIAL)                         | 182 (182 URL_UNVERIFIED)                 |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | dnscommonsrv        | 2 (2 DNS_NAME)                       | 3 (3 DNS_NAME)                           |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | oauth               | 2 (2 FINDING)                        | 15 (5 DNS_NAME, 10 URL_UNVERIFIED)       |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | SOA                 | 2 (2 DNS_NAME)                       | 0                                        |
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,844 [INFO] wildbot.modules.aggregate base.py:1773 | TXT                 | 2 (2 IP_ADDRESS)                     | 0                                        |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 | azure_tenant        | 1 (1 AZURE_TENANT)                   | 1 (1 DNS_NAME)                           |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 | bucket_amazon       | 1 (1 STORAGE_BUCKET)                 | 75 (74 DNS_NAME, 1 STORAGE_BUCKET)       |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 | MX                  | 1 (1 DNS_NAME)                       | 0                                        |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 | PTR                 | 1 (1 DNS_NAME)                       | 0                                        |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 | SRV                 | 1 (1 DNS_NAME)                       | 0                                        |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 +---------------------+--------------------------------------+------------------------------------------+
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 | dnsresolve          | 0                                    | 2,872 (849 DNS_NAME, 4                   |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | DNS_NAME_UNRESOLVED, 8 EMAIL_ADDRESS, 3  |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | FINDING, 78 HTTP_RESPONSE, 1,043         |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | IP_ADDRESS, 561 OPEN_TCP_PORT, 3 SOCIAL, |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | 2 STORAGE_BUCKET, 78 URL, 243            |
+2026-12-30 19:11:53,845 [INFO] wildbot.modules.aggregate base.py:1773 |                     |                                      | URL_UNVERIFIED)                          |

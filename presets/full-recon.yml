@@ -1,0 +1,14 @@
+description: Comprehensive attack surface discovery (subdomains, web, tech, cloud, emails)
+
+include:
+  - subdomain-enum
+  - web
+  - tech-detect
+  - cloud-enum
+  - email-enum
+
+output_modules:
+  - txt
+  - json
+  - subdomains
+  - emails

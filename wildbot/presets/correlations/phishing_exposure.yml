@@ -1,0 +1,15 @@
+id: phishing_exposure
+title: High Phishing & Email Spoofing Exposure
+severity: HIGH
+group_by: domain
+description: "Domain {scope} has harvested corporate email addresses combined with missing or unenforced SPF/DMARC controls."
+remediation: "Enforce DMARC with p=quarantine or p=reject and tighten SPF to -all or ~all."
+match_all_types:
+  - EMAIL_ADDRESS
+  - FINDING
+match_any_tags:
+  - dmarc-missing
+  - dmarc-monitoring-only
+  - spf-missing
+  - spf-permissive
+min_events: 2

@@ -1,0 +1,10 @@
+id: cloud_exposure
+title: Cloud Storage & Security Finding Correlation
+severity: HIGH
+group_by: domain
+description: "Domain {scope} references cloud storage buckets alongside active security findings."
+remediation: "Audit bucket ACLs, disable public listing/writes, and verify no sensitive files are exposed."
+match_all_types:
+  - STORAGE_BUCKET
+  - FINDING
+min_events: 2

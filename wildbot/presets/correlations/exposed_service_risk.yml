@@ -1,0 +1,10 @@
+id: exposed_service_risk
+title: Exposed Network Port with Active Finding
+severity: HIGH
+group_by: host
+description: "Host {scope} has open network ports correlated with security findings or blocklist hits."
+remediation: "Restrict non-essential ports via firewall/security groups and remediate underlying service findings."
+match_all_types:
+  - OPEN_TCP_PORT
+  - FINDING
+min_events: 2
