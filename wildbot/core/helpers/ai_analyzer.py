@@ -73,17 +73,21 @@ def build_scan_digest(
 
         counts[ev_type] += 1
         data = raw.get("data")
+        if data is None:
+            data = raw.get("data_json")
 
         if ev_type == "DNS_NAME" and isinstance(data, str):
             subdomains.add(data.strip().lower())
-        elif ev_type == "URL" and isinstance(data, str):
-            urls.add(redact_sensitive_text(data.strip()))
+        elif ev_type == "URL":
+            url_str = str(data.get("url") if isinstance(data, Mapping) else (data or "")).strip()
+            if url_str:
+                urls.add(redact_sensitive_text(url_str))
         elif ev_type == "OPEN_TCP_PORT" and isinstance(data, str):
             ports.add(data.strip())
         elif ev_type == "EMAIL_ADDRESS" and isinstance(data, str):
             emails.add(data.strip().lower())
         elif ev_type == "STORAGE_BUCKET":
-            val = data.get("url") if isinstance(data, Mapping) else str(data)
+            val = data.get("url") if isinstance(data, Mapping) else str(data or "")
             if val:
                 buckets.add(redact_sensitive_text(str(val)))
         elif ev_type == "TECHNOLOGY":
@@ -103,7 +107,7 @@ def build_scan_digest(
             else:
                 sev = "MEDIUM" if ev_type == "VULNERABILITY" else "INFO"
                 host = str(raw.get("host") or "")
-                desc = redact_sensitive_text(str(data))[:240]
+                desc = redact_sensitive_text(str(data or ""))[:240]
                 name = ev_type
             dedupe = (host.lower(), desc.lower())
             if dedupe not in seen_findings:

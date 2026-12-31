@@ -106,6 +106,8 @@ def _event_scope_key(event_dict: Mapping[str, Any], group_by: str) -> str:
     host = str(event_dict.get("host") or "").strip().lower()
     if not host:
         data = event_dict.get("data")
+        if data is None:
+            data = event_dict.get("data_json")
         if isinstance(data, Mapping):
             host = str(data.get("host") or "").strip().lower()
         elif isinstance(data, str) and "@" in data:
@@ -155,7 +157,7 @@ def evaluate_correlations(
             relevant = [
                 {
                     "type": str(e.get("type", "")).upper(),
-                    "data": e.get("data"),
+                    "data": e.get("data") if e.get("data") is not None else e.get("data_json"),
                     "host": str(e.get("host") or ""),
                     "module": str(e.get("module") or ""),
                     "tags": sorted(str(t) for t in (e.get("tags") or [])),

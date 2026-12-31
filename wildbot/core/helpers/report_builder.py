@@ -17,9 +17,14 @@ SEVERITY_WEIGHTS = {
 }
 
 
+def _raw_data(event_dict: Mapping[str, Any]) -> Any:
+    data = event_dict.get("data")
+    return data if data is not None else event_dict.get("data_json")
+
+
 def _extract_severity(event_dict: Mapping[str, Any]) -> str:
     ev_type = str(event_dict.get("type", "")).upper()
-    data = event_dict.get("data")
+    data = _raw_data(event_dict)
     if isinstance(data, Mapping):
         sev = str(data.get("severity", "")).strip().upper()
         if sev in SEVERITY_WEIGHTS:
@@ -52,13 +57,17 @@ def compute_risk_score(severity_counts: Mapping[str, int]) -> tuple[int, str]:
 
 
 def _stringify_data(event_dict: Mapping[str, Any]) -> str:
-    data = event_dict.get("data")
+    data = _raw_data(event_dict)
     if isinstance(data, str):
         return data
     human = event_dict.get("data_human")
     if isinstance(human, str) and human.strip():
         return human
     if isinstance(data, Mapping):
+        ev_type = str(event_dict.get("type", "")).upper()
+        if ev_type == "URL" and data.get("url"):
+            title = str(data.get("http_title") or "").strip()
+            return f"{data['url']} — {title}" if title else str(data["url"])
         for key in ("description", "url", "technology", "name", "host"):
             if data.get(key):
                 parts = []
@@ -125,7 +134,7 @@ def build_html_report(
             severity_counts[sev] += 1
         type_counts[ev_type] += 1
 
-        data = raw.get("data")
+        data = _raw_data(raw)
         url_val = ""
         desc_val = display
         if isinstance(data, Mapping):

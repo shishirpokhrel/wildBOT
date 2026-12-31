@@ -76,7 +76,7 @@ class WorkspaceStore:
 
     @staticmethod
     def _extract_severity(raw: dict[str, Any]) -> str:
-        data = raw.get("data")
+        data = raw.get("data") if raw.get("data") is not None else raw.get("data_json")
         if isinstance(data, dict) and data.get("severity"):
             return str(data["severity"]).strip().upper()
         for tag in raw.get("tags") or []:
@@ -116,10 +116,11 @@ class WorkspaceStore:
                             t = (dj.get("target") or {}).get("target") or []
                             targets = sorted({str(x) for x in t})
                         continue
-                    if not ev_type or ev_type in _IGNORED_TYPES or obj.get("data") is None:
+                    raw_data = obj.get("data") if obj.get("data") is not None else obj.get("data_json")
+                    if not ev_type or ev_type in _IGNORED_TYPES or raw_data is None:
                         continue
 
-                    asset_key, display = self._canonical_key(ev_type, obj["data"])
+                    asset_key, display = self._canonical_key(ev_type, raw_data)
                     host = str(obj.get("host") or "")
                     module = str(obj.get("module") or "")
                     severity = self._extract_severity(obj)

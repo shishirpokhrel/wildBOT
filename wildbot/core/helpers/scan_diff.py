@@ -268,8 +268,24 @@ def _display_value(raw: Mapping[str, Any], data: Any) -> str:
     data_human = raw.get("data_human")
     if isinstance(data_human, str) and data_human.strip():
         return data_human.strip()
-    if isinstance(data, dict):
-        # Render concise human-readable summary for dict events (TECHNOLOGY, FINDING, VULNERABILITY)
+    if isinstance(data, Mapping):
+        ev_type = str(raw.get("type", "")).upper()
+        if ev_type == "URL" and data.get("url"):
+            title = str(data.get("http_title") or "").strip()
+            return f"{data['url']} ({title})" if title else str(data["url"])
+        if ev_type == "TECHNOLOGY" and data.get("technology"):
+            host = str(data.get("host") or raw.get("host") or "")
+            return f"{data['technology']} ({host})" if host else str(data["technology"])
+        if ev_type in ("FINDING", "VULNERABILITY"):
+            sev = str(data.get("severity") or "").upper()
+            name = str(data.get("name") or "")
+            desc = str(data.get("description") or "")
+            prefix = f"[{sev}] " if sev else ""
+            if name and desc and name.lower() not in desc.lower():
+                return f"{prefix}{name}: {desc}"
+            return f"{prefix}{desc or name}"
+        if ev_type == "STORAGE_BUCKET" and data.get("url"):
+            return str(data["url"])
         parts = [f"{k}={v}" for k, v in sorted(data.items()) if v not in (None, "", [])]
         return ", ".join(parts) if parts else json.dumps(data, sort_keys=True, default=str)
     return str(data)
@@ -288,7 +304,10 @@ def normalize_event(event_or_dict: Any) -> DiffRecord | None:
     if not event_type or event_type in IGNORED_EVENT_TYPES:
         return None
 
+    # WildBot NDJSON stores string events in "data" and dict events (URL, FINDING, TECHNOLOGY, etc.) in "data_json"
     data = raw.get("data")
+    if data is None:
+        data = raw.get("data_json")
     if data is None:
         return None
 

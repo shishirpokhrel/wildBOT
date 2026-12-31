@@ -65,10 +65,12 @@ PROFILES: dict[str, dict[str, object]] = {
     },
     "subs": {
         "number": "2",
-        "label": "Subdomain Finder (subdomains only: passive APIs + DNS brute-force)",
+        "label": "Subdomain + Open Ports (passive APIs + DNS brute-force + TCP port scan)",
         "args": [
             "-p",
             "subdomain-enum",
+            "-m",
+            "tcp_portscan",
             "-c",
             "dns.minimal=true",
             "-om",
@@ -79,12 +81,14 @@ PROFILES: dict[str, dict[str, object]] = {
     },
     "subs-fast": {
         "number": "3",
-        "label": "Fast Subdomain Finder (subdomains only: passive APIs, no brute-force)",
+        "label": "Fast Subdomain + Open Ports (passive APIs + TCP port scan, no brute-force)",
         "args": [
             "-p",
             "subdomain-enum",
             "-rf",
             "passive",
+            "-m",
+            "tcp_portscan",
             "-em",
             "dnsbrute",
             "dnsbrute_mutations",
@@ -127,6 +131,7 @@ PROFILES: dict[str, dict[str, object]] = {
             "-em",
             "dnsbrute",
             "dnsbrute_mutations",
+            "wayback",
             "-c",
             "dns.minimal=true",
             "-om",
@@ -235,7 +240,7 @@ def _all_result_dirs() -> list[Path]:
     dirs: list[Path] = []
     for base in (RESULTS_DIR, SCANS_DIR):
         if base.exists():
-            dirs.extend(p for p in base.iterdir() if p.is_dir())
+            dirs.extend(p for p in base.iterdir() if p.is_dir() and p.name != "workspaces")
     return sorted(dirs, key=lambda p: p.stat().st_mtime, reverse=True)
 
 
@@ -822,6 +827,8 @@ Launcher Flags:
   --cef                 Enable ArcSight CEF SIEM output (output.cef)
   --correlate           Run YAML correlation engine (correlations.json & correlations.md)
   --ai                  Generate AI executive & remediation report (ai_report.md)
+  --ports [list]        Enable TCP port scan (optional port list, e.g. --ports 80,443,8080)
+  --no-ports            Skip TCP port scanning on subs / subs-fast profiles
   --workspace <name>    Auto-ingest scan results into persistent workspace <name>
   --exclude <target>    Add out-of-scope target/file to blacklist (RoE guardrail)
   --rate-limit <N>      Cap HTTP requests per second (RoE guardrail)
@@ -870,6 +877,17 @@ def _parse_launcher_flags(
             extra_output_modules.append("correlate")
         elif token == "--ai":
             extra_output_modules.append("ai_summary")
+        elif token == "--ports":
+            roe_args.extend(["-m", "tcp_portscan"])
+            if (
+                idx + 1 < len(tokens)
+                and not tokens[idx + 1].startswith("-")
+                and any(c.isdigit() for c in tokens[idx + 1])
+            ):
+                idx += 1
+                roe_args.extend(["-c", f"modules.tcp_portscan.ports={tokens[idx]}"])
+        elif token == "--no-ports":
+            roe_args.extend(["-em", "tcp_portscan"])
         elif token == "--workspace":
             if idx + 1 >= len(tokens):
                 raise ValueError("--workspace requires a workspace name")
@@ -961,11 +979,11 @@ def interactive_mode() -> int:
 
 _PROFILE_SUMMARY_SECTIONS: dict[str, tuple[str, ...]] = {
     "emails": ("EMAIL_ADDRESS",),
-    "subs": ("DNS_NAME",),
-    "subs-fast": ("DNS_NAME",),
+    "subs": ("DNS_NAME", "OPEN_TCP_PORT"),
+    "subs-fast": ("DNS_NAME", "OPEN_TCP_PORT"),
     "web": ("URL", "TECHNOLOGY", "WAF", "FINDING", "VULNERABILITY"),
     "cloud": ("STORAGE_BUCKET", "AZURE_TENANT", "FINDING", "VULNERABILITY"),
-    "audit": ("VULNERABILITY", "FINDING", "TECHNOLOGY", "WAF", "URL"),
+    "audit": ("VULNERABILITY", "FINDING", "TECHNOLOGY", "WAF", "URL", "OPEN_TCP_PORT"),
     "passive": ("DNS_NAME", "EMAIL_ADDRESS", "TECHNOLOGY", "FINDING"),
     "full": (
         "VULNERABILITY",
@@ -1041,6 +1059,35 @@ def print_scan_results_summary(
         if not items:
             continue
         printed_any = True
+        if ev_type == "OPEN_TCP_PORT":
+            ports_by_host: dict[str, list[int]] = {}
+            for entry in items:
+                if ":" in entry:
+                    h, p_str = entry.rsplit(":", 1)
+                    try:
+                        ports_by_host.setdefault(h.lower(), []).append(int(p_str))
+                    except ValueError:
+                        continue
+            if ports_by_host:
+                lines_to_save = []
+                print(
+                    _c(
+                        f"\n=== Open Ports by Domain ({len(ports_by_host)} hosts, {len(items)} open ports) ===",
+                        "1;38;5;220",
+                    )
+                )
+                for host in sorted(ports_by_host)[:max_items]:
+                    plist = ", ".join(str(p) for p in sorted(set(ports_by_host[host])))
+                    lines_to_save.append(f"{host}: {plist}")
+                    print(f"  {_c('•', '1;38;5;220')} {_c(f'{host:<38}', '97')} {_c(f'-> {plist}', '1;38;5;82')}")
+                if len(ports_by_host) > max_items:
+                    print(_c(f"  ... and {len(ports_by_host) - max_items} more hosts (see ports.txt)", "38;5;245"))
+                for host in sorted(ports_by_host)[max_items:]:
+                    plist = ", ".join(str(p) for p in sorted(set(ports_by_host[host])))
+                    lines_to_save.append(f"{host}: {plist}")
+                (out_dir / "ports.txt").write_text("\n".join(lines_to_save) + "\n", encoding="utf-8")
+                continue
+
         title, hdr_color, bullet_color = _SECTION_META.get(ev_type, (ev_type, "1;38;5;51", "1;38;5;82"))
         print(_c(f"\n=== {title} ({len(items)}) ===", hdr_color))
         for item in items[:max_items]:

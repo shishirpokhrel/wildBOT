@@ -93,7 +93,19 @@ def test_resolve_llm_config_env_detection(monkeypatch):
 def test_dotenv_loader_and_secrets_preset_sync(tmp_path, monkeypatch):
     from wildbot.core.helpers.env_loader import load_dotenv, parse_dotenv, sync_env_to_secrets_preset
 
-    for var in ("GEMINI_API_KEY", "SHODAN_API_KEY", "HUNTERIO_API_KEY", "WILDBOT_DIFF_ALERT_WEBHOOK"):
+    for var in (
+        "LLM_PROVIDER",
+        "LLM_BASE_URL",
+        "LLM_API_KEY",
+        "LLM_MODEL",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "OLLAMA_URL",
+        "GEMINI_API_KEY",
+        "SHODAN_API_KEY",
+        "HUNTERIO_API_KEY",
+        "WILDBOT_DIFF_ALERT_WEBHOOK",
+    ):
         monkeypatch.delenv(var, raising=False)
 
     env_file = tmp_path / ".env"
