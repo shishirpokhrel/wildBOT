@@ -1,0 +1,39 @@
+name: Feature / Module / Correlation Rule Request
+description: Suggest a new OSINT module, YAML correlation rule, output format, or UI improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New OSINT / Recon Module
+        - New YAML Correlation Rule
+        - Launcher Profile / CLI UX
+        - HTML Report / Local Web UI
+        - AI Analysis / Q&A
+        - CI/CD / SOC Integration
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What workflow or pain point would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working (flags, output, or sample YAML rule).
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be interested in submitting a PR for this feature.

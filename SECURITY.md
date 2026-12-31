@@ -1,6 +1,10 @@
 # Security Policy
 
-Reporting, response times, and disclosure follow the [Black Lantern Security policy](https://github.com/blacklanternsecurity/.github/blob/main/SECURITY.md). This file adds what's specific to WILDBOT.
+## Reporting a Vulnerability
+
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/shishirpokhrel/wildBOT/security/advisories/new) instead of opening a public issue.
+
+Because WildBot is built on top of [BBOT](https://github.com/blacklanternsecurity/bbot) (AGPL-3.0), vulnerabilities in upstream core BBOT components should also be coordinated with Black Lantern Security according to their [Security Policy](https://github.com/blacklanternsecurity/.github/blob/main/SECURITY.md).
 
 ## Threat model
 

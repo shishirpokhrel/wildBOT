@@ -1,15 +1,16 @@
 [project]
 name = "wildbot"
 version = "3.1.1"
-description = "OSINT automation for hackers."
+description = "Recursive OSINT, attack-surface management (ASM), drift detection, offline HTML reporting, and AI-assisted recon platform."
 readme = "README.md"
 license = "AGPL-3.0"
 requires-python = ">=3.11,<3.16"
 authors = [
-    { name = "Black Lantern Security", email = "info@blacklanternsecurity.com" },
+    { name = "Shishir Pokhrel" },
+    { name = "Black Lantern Security (Upstream BBOT)", email = "info@blacklanternsecurity.com" },
 ]
 maintainers = [
-    { name = "Paul Mueller" },
+    { name = "Shishir Pokhrel" },
 ]
 keywords = ["python", "cli", "automation", "osint", "threat-intel", "intelligence", "neo4j", "scanner", "python-library", "hacking", "recursion", "pentesting", "recon", "command-line-tool", "bugbounty", "subdomains", "security-tools", "subdomain-scanner", "osint-framework", "attack-surface", "subdomain-enumeration", "osint-tool"]
 classifiers = [
@@ -54,11 +55,11 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/blacklanternsecurity/wildbot"
-Homepage = "https://github.com/blacklanternsecurity/wildbot"
-Documentation = "https://www.blacklanternsecurity.com/wildbot/"
-Discord = "https://discord.com/invite/PZqkgxu5SA"
-"Docker Hub" = "https://hub.docker.com/r/blacklanternsecurity/wildbot"
+Repository = "https://github.com/shishirpokhrel/wildBOT"
+Homepage = "https://github.com/shishirpokhrel/wildBOT"
+Issues = "https://github.com/shishirpokhrel/wildBOT/issues"
+Releases = "https://github.com/shishirpokhrel/wildBOT/releases"
+Upstream = "https://github.com/blacklanternsecurity/bbot"
 
 [project.scripts]
 wildbot = "wildbot.cli:main"

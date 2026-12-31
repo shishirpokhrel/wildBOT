@@ -14,11 +14,14 @@ presets/.env-secrets.yml
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
+.benchmarks/
 pytest_debug.log
 
 # Local tool caches
 .nuclei-cache/
 .nuclei-config/
+.uncover-config/
 nuclei/
 
 # OS files
